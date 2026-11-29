@@ -3,113 +3,67 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Illektron Softwares</title>
+    <title>Command Calc | Illektron Softwares</title>
     <style>
         :root {
-            --primary-blue: #0099E5;
-            --text-dark: #333333;
-            --text-grey: #666666;
-            --bg-light: #f8fbff;
+            --primary-blue: #0077b6;
+            --secondary-blue: #00b4d8;
+            --text-dark: #2b2d42;
+            --text-grey: #6c757d;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+            --gradient: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
         }
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
-        body { background-color: #FFFFFF; color: var(--text-dark); line-height: 1.6; }
+        body { background-color: var(--bg-light); color: var(--text-dark); line-height: 1.6; }
         
-        /* Navbar */
-        header { display: flex; justify-content: space-between; align-items: center; padding: 20px 5%; border-bottom: 1px solid #eee; position: sticky; top: 0; background: white; z-index: 100; }
-        .logo img { height: 40px; cursor: pointer; }
-        nav a { margin-left: 20px; text-decoration: none; color: var(--text-dark); font-weight: 500; cursor: pointer; }
+        header { display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; background: var(--white); box-shadow: 0 2px 15px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; }
+        .logo img { height: 45px; transition: transform 0.3s; }
+        .logo img:hover { transform: scale(1.05); }
+        nav a { margin-left: 25px; text-decoration: none; color: var(--text-dark); font-weight: 600; font-size: 1.05rem; transition: color 0.2s; position: relative; }
+        nav a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 0; background-color: var(--primary-blue); transition: width 0.3s; }
         nav a:hover { color: var(--primary-blue); }
-        
-        /* Sections */
-        .section { display: none; padding: 60px 5%; max-width: 1200px; margin: 0 auto; min-height: 80vh; }
-        .section.active { display: block; }
-        
-        /* Home */
-        .hero { text-align: center; padding: 100px 20px; background-color: var(--bg-light); border-radius: 8px; margin-top: 20px; }
-        .hero h1 { font-size: 3rem; color: var(--primary-blue); margin-bottom: 20px; }
-        .hero p { font-size: 1.2rem; color: var(--text-grey); max-width: 600px; margin: 0 auto 30px; }
-        
-        /* Products Grid */
-        .products { text-align: center; margin-top: 60px; }
-        .products h2 { font-size: 2rem; margin-bottom: 40px; color: var(--primary-blue); }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
-        .card { padding: 40px; border: 1px solid #eee; border-radius: 8px; text-decoration: none; color: inherit; transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; background: white; display: block; }
-        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,153,229,0.1); border-color: var(--primary-blue); }
-        .card h3 { font-size: 1.5rem; margin-bottom: 15px; color: var(--primary-blue); }
-        
-        /* Product Pages */
-        .product-hero { max-width: 800px; margin: 0 auto 60px; text-align: center; }
-        .product-icon { width: 120px; margin-bottom: 20px; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
-        .details { max-width: 800px; margin: 0 auto; padding: 40px; background: var(--bg-light); border-radius: 8px; border: 1px solid #eee; text-align: left; }
-        .details h3 { color: var(--primary-blue); margin: 20px 0 10px; }
-        .specs { list-style: none; margin-top: 30px; padding-top: 20px; border-top: 1px solid #ddd; }
-        .specs li { margin-bottom: 10px; }
-        
-        /* Buttons */
-        .btn { display: inline-block; padding: 12px 30px; background-color: var(--primary-blue); color: white; text-decoration: none; border-radius: 4px; font-weight: bold; margin-top: 15px; cursor: pointer; border: none; font-size: 1rem; }
-        .btn-outline { background-color: transparent; color: var(--primary-blue); border: 2px solid var(--primary-blue); }
-        .btn-outline:hover { background-color: var(--bg-light); }
-        .button-group { display: flex; gap: 15px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+        nav a:hover::after { width: 100%; }
 
-        /* Footer */
-        footer { text-align: center; padding: 40px; border-top: 1px solid #eee; margin-top: 40px; color: var(--text-grey); }
+        .product-hero { max-width: 900px; margin: 60px auto; text-align: center; padding: 40px 20px; background: var(--white); border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.03); }
+        .product-icon { width: 130px; margin-bottom: 25px; border-radius: 24px; box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+        h1 { color: var(--text-dark); font-size: 3rem; margin-bottom: 20px; }
+        .product-hero p { font-size: 1.2rem; color: var(--text-grey); max-width: 700px; margin: 0 auto; }
+        
+        .details { max-width: 900px; margin: 0 auto 60px; padding: 50px; background: var(--white); border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.03); text-align: left; }
+        .details h3 { color: var(--primary-blue); font-size: 1.6rem; margin: 30px 0 15px; display: flex; align-items: center; gap: 10px; }
+        .details h3::before { content: ''; display: block; width: 4px; height: 24px; background: var(--gradient); border-radius: 2px; }
+        .details p { font-size: 1.1rem; margin-bottom: 20px; }
+        
+        .specs { list-style: none; margin-top: 40px; padding: 30px; background: var(--bg-light); border-radius: 8px; border: 1px solid #eaeaea; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .specs li { font-size: 1.05rem; }
+        .specs li strong { color: var(--primary-blue); display: block; margin-bottom: 5px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        
+        .btn { display: inline-block; padding: 14px 35px; background: var(--gradient); color: var(--white); text-decoration: none; font-weight: 600; border-radius: 30px; margin-top: 25px; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 15px rgba(0,119,182,0.2); }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,119,182,0.3); }
+        .btn-outline { background: transparent; color: var(--primary-blue); border: 2px solid var(--primary-blue); box-shadow: none; }
+        .btn-outline:hover { background: var(--bg-light); box-shadow: none; }
+        .button-group { display: flex; gap: 20px; justify-content: center; margin-top: 30px; flex-wrap: wrap; }
     </style>
 </head>
 <body>
+    <header>
+        <a href="/"><img src="/illektron_3.png" alt="Illektron Softwares"></a>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/granthalay/">Granthalay</a>
+            <a href="/command-calc/">Command Calc</a>
+            <a href="https://github.com/illektronsoftwares" target="_blank">GitHub</a>
+        </nav>
+    </header>
 
-<header>
-    <a href="#home" class="logo">
-        <img src="illektron_3.png" alt="Illektron Softwares">
-    </a>
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#granthalay">Granthalay</a>
-        <a href="#command-calc">Command Calc</a>
-        <a href="https://github.com/illektronsoftwares" target="_blank">GitHub</a>
-    </nav>
-</header>
-
-<!-- Home Section -->
-<main id="home" class="section">
-    <div class="hero">
-        <h1>Software made with purpose.</h1>
-        <p>Illektron Softwares is an independent initiative developing practical digital tools and applications with a focus on usability, thoughtful engineering, and continuous improvement.</p>
-    </div>
-    
-    <div class="products">
-        <h2>Our Products</h2>
-        <div class="grid">
-            <a href="#granthalay" class="card">
-                <h3>Granthalay</h3>
-                <p>A clean, focused, and practical browsing experience.</p>
-                <span class="btn">View Details</span>
-            </a>
-            <a href="#command-calc" class="card">
-                <h3>Command Calc</h3>
-                <p>A comprehensive Command Line Interface mathematical toolkit.</p>
-                <span class="btn">View Details</span>
-            </a>
-        </div>
-    </div>
-</main>
-
-<!-- Granthalay Section -->
-<main id="granthalay" class="section">
     <div class="product-hero">
-        <h1 style="color: var(--primary-blue); font-size: 3rem; margin-bottom: 20px;">Granthalay</h1>
-        <p style="font-size: 1.2rem; color: var(--text-grey);">Coming soon.</p>
-    </div>
-</main>
-
-<!-- Command Calc Section -->
-<main id="command-calc" class="section">
-    <div class="product-hero">
-        <img src="Command calc.ico" alt="Command Calc Logo" class="product-icon">
+        <img src="/Command calc.ico" alt="Command Calc Logo" class="product-icon">
         <h1>Command Calc</h1>
         <p>A Command Line Interface (CLI)-Based Mathematical Toolkit that performs complex operations beyond basic calculation.</p>
         
         <div class="button-group">
-            <a href="CommandCalc.zip" download class="btn">Download for Windows</a>
+            <a href="/CommandCalc.zip" download class="btn">Download for Windows</a>
             <a href="https://github.com/Krishnamc-Illektron/1.Command-Calc_Illektron-Softwares" target="_blank" class="btn btn-outline">View code on GitHub</a>
         </div>
     </div>
@@ -120,43 +74,16 @@
         
         <h3>Features</h3>
         <p>Contains several modes ranging from Basic Calculator to Data Handling (Statistics) and Basic Geometry (2D and 3D shapes).</p>
-
+        
         <h3>Free and Open Source</h3>
         <p>Command Calc is entirely free and open-source software, released under the terms of the <strong>Apache 2.0 License</strong>.</p>
 
         <ul class="specs">
-            <li><strong>Release Date:</strong> December 6, 2025</li>
-            <li><strong>Version:</strong> v1.4.2</li>
-            <li><strong>Supported Platforms:</strong> Windows, MacOS, and Linux (All Distros)</li>
-            <li><strong>License:</strong> Apache 2.0</li>
+            <li><strong>Release Date:</strong> <span>December 6, 2025</span></li>
+            <li><strong>Version:</strong> <span>v1.4.2</span></li>
+            <li><strong>Supported Platforms:</strong> <span>Windows, MacOS, and Linux</span></li>
+            <li><strong>License:</strong> <span>Apache 2.0</span></li>
         </ul>
     </div>
-</main>
-
-<footer>
-    <img src="illektron_3.png" alt="Logo" style="height: 30px; margin-bottom: 15px; opacity: 0.5;">
-    <p>&copy; 2026 Illektron Softwares. All rights reserved.</p>
-</footer>
-
-<script>
-    function handleRouting() {
-        let hash = window.location.hash.substring(1);
-        if (!hash) hash = 'home';
-
-        document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
-
-        let target = document.getElementById(hash);
-        if (target) {
-            target.classList.add('active');
-        } else {
-            document.getElementById('home').classList.add('active');
-        }
-        
-        window.scrollTo(0, 0);
-    }
-
-    window.addEventListener('hashchange', handleRouting);
-    window.addEventListener('DOMContentLoaded', handleRouting);
-</script>
 </body>
 </html>
