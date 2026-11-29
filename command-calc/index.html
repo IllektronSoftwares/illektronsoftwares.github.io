@@ -33,7 +33,7 @@
         .products { text-align: center; margin-top: 60px; }
         .products h2 { font-size: 2rem; margin-bottom: 40px; color: var(--primary-blue); }
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
-        .card { padding: 40px; border: 1px solid #eee; border-radius: 8px; text-decoration: none; color: inherit; transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; background: white; }
+        .card { padding: 40px; border: 1px solid #eee; border-radius: 8px; text-decoration: none; color: inherit; transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; background: white; display: block; }
         .card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,153,229,0.1); border-color: var(--primary-blue); }
         .card h3 { font-size: 1.5rem; margin-bottom: 15px; color: var(--primary-blue); }
         
@@ -58,19 +58,19 @@
 <body>
 
 <header>
-    <div class="logo" onclick="showSection('home')">
+    <a href="#home" class="logo">
         <img src="illektron_3.png" alt="Illektron Softwares">
-    </div>
+    </a>
     <nav>
-        <a onclick="showSection('home')">Home</a>
-        <a onclick="showSection('granthalay')">Granthalay</a>
-        <a onclick="showSection('command-calc')">Command Calc</a>
+        <a href="#home">Home</a>
+        <a href="#granthalay">Granthalay</a>
+        <a href="#command-calc">Command Calc</a>
         <a href="https://github.com/illektronsoftwares" target="_blank">GitHub</a>
     </nav>
 </header>
 
 <!-- Home Section -->
-<main id="home" class="section active">
+<main id="home" class="section">
     <div class="hero">
         <h1>Software made with purpose.</h1>
         <p>Illektron Softwares is an independent initiative developing practical digital tools and applications with a focus on usability, thoughtful engineering, and continuous improvement.</p>
@@ -79,16 +79,16 @@
     <div class="products">
         <h2>Our Products</h2>
         <div class="grid">
-            <div class="card" onclick="showSection('granthalay')">
+            <a href="#granthalay" class="card">
                 <h3>Granthalay</h3>
                 <p>A clean, focused, and practical browsing experience.</p>
                 <span class="btn">View Details</span>
-            </div>
-            <div class="card" onclick="showSection('command-calc')">
+            </a>
+            <a href="#command-calc" class="card">
                 <h3>Command Calc</h3>
                 <p>A comprehensive Command Line Interface mathematical toolkit.</p>
                 <span class="btn">View Details</span>
-            </div>
+            </a>
         </div>
     </div>
 </main>
@@ -127,7 +127,7 @@
         <ul class="specs">
             <li><strong>Release Date:</strong> December 6, 2025</li>
             <li><strong>Version:</strong> v1.4.2</li>
-            <li><strong>Supported Platforms:</strong> Windows</li>
+            <li><strong>Supported Platforms:</strong> Windows, MacOS, and Linux (All Distros)</li>
             <li><strong>License:</strong> Apache 2.0</li>
         </ul>
     </div>
@@ -139,11 +139,30 @@
 </footer>
 
 <script>
-    function showSection(sectionId) {
+    function handleRouting() {
+        // Get the hash from the URL (remove the #), default to 'home'
+        let hash = window.location.hash.substring(1);
+        if (!hash) hash = 'home';
+
+        // Hide all sections
         document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
-        document.getElementById(sectionId).classList.add('active');
+
+        // Show the target section
+        let target = document.getElementById(hash);
+        if (target) {
+            target.classList.add('active');
+        } else {
+            // Fallback to home if hash is invalid
+            document.getElementById('home').classList.add('active');
+        }
+        
+        // Scroll to top
         window.scrollTo(0, 0);
     }
+
+    // Run routing when the hash changes OR when the page first loads
+    window.addEventListener('hashchange', handleRouting);
+    window.addEventListener('DOMContentLoaded', handleRouting);
 </script>
 </body>
 </html>
