@@ -13,59 +13,156 @@
         }
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
         body { background-color: #FFFFFF; color: var(--text-dark); line-height: 1.6; }
-        header { display: flex; justify-content: space-between; align-items: center; padding: 20px 5%; border-bottom: 1px solid #eee; }
-        .logo img { height: 40px; }
-        nav a { margin-left: 20px; text-decoration: none; color: var(--text-dark); font-weight: 500; }
+        
+        /* Navbar */
+        header { display: flex; justify-content: space-between; align-items: center; padding: 20px 5%; border-bottom: 1px solid #eee; position: sticky; top: 0; background: white; z-index: 100; }
+        .logo img { height: 40px; cursor: pointer; }
+        nav a { margin-left: 20px; text-decoration: none; color: var(--text-dark); font-weight: 500; cursor: pointer; }
         nav a:hover { color: var(--primary-blue); }
-        .hero { text-align: center; padding: 100px 20px; background-color: var(--bg-light); }
+        
+        /* Sections */
+        .section { display: none; padding: 60px 5%; max-width: 1200px; margin: 0 auto; min-height: 80vh; }
+        .section.active { display: block; }
+        
+        /* Home */
+        .hero { text-align: center; padding: 100px 20px; background-color: var(--bg-light); border-radius: 8px; margin-top: 20px; }
         .hero h1 { font-size: 3rem; color: var(--primary-blue); margin-bottom: 20px; }
         .hero p { font-size: 1.2rem; color: var(--text-grey); max-width: 600px; margin: 0 auto 30px; }
-        .products { padding: 80px 5%; max-width: 1200px; margin: 0 auto; text-align: center; }
+        
+        /* Products Grid */
+        .products { text-align: center; margin-top: 60px; }
         .products h2 { font-size: 2rem; margin-bottom: 40px; color: var(--primary-blue); }
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
-        .card { padding: 40px; border: 1px solid #eee; border-radius: 8px; text-decoration: none; color: inherit; transition: transform 0.2s, box-shadow 0.2s; }
+        .card { padding: 40px; border: 1px solid #eee; border-radius: 8px; text-decoration: none; color: inherit; transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; background: white; display: block; }
         .card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,153,229,0.1); border-color: var(--primary-blue); }
         .card h3 { font-size: 1.5rem; margin-bottom: 15px; color: var(--primary-blue); }
-        .btn { display: inline-block; padding: 10px 24px; background-color: var(--primary-blue); color: white; text-decoration: none; border-radius: 4px; font-weight: bold; margin-top: 15px; }
+        
+        /* Product Pages */
+        .product-hero { max-width: 800px; margin: 0 auto 60px; text-align: center; }
+        .product-icon { width: 120px; margin-bottom: 20px; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .details { max-width: 800px; margin: 0 auto; padding: 40px; background: var(--bg-light); border-radius: 8px; border: 1px solid #eee; text-align: left; }
+        .details h3 { color: var(--primary-blue); margin: 20px 0 10px; }
+        .specs { list-style: none; margin-top: 30px; padding-top: 20px; border-top: 1px solid #ddd; }
+        .specs li { margin-bottom: 10px; }
+        
+        /* Buttons */
+        .btn { display: inline-block; padding: 12px 30px; background-color: var(--primary-blue); color: white; text-decoration: none; border-radius: 4px; font-weight: bold; margin-top: 15px; cursor: pointer; border: none; font-size: 1rem; }
+        .btn-outline { background-color: transparent; color: var(--primary-blue); border: 2px solid var(--primary-blue); }
+        .btn-outline:hover { background-color: var(--bg-light); }
+        .button-group { display: flex; gap: 15px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+
+        /* Footer */
         footer { text-align: center; padding: 40px; border-top: 1px solid #eee; margin-top: 40px; color: var(--text-grey); }
     </style>
 </head>
 <body>
 
 <header>
-    <a href="/" class="logo"><img src="/illektron_3.png" alt="Illektron Softwares"></a>
+    <a href="#home" class="logo">
+        <img src="illektron_3.png" alt="Illektron Softwares">
+    </a>
     <nav>
-        <a href="/">Home</a>
-        <a href="#products">Products</a>
+        <a href="#home">Home</a>
+        <a href="#granthalay">Granthalay</a>
+        <a href="#command-calc">Command Calc</a>
         <a href="https://github.com/illektronsoftwares" target="_blank">GitHub</a>
     </nav>
 </header>
 
-<section class="hero">
-    <h1>Software made with purpose.</h1>
-    <p>Illektron Softwares is an independent initiative developing practical digital tools and applications with a focus on usability, thoughtful engineering, and continuous improvement.</p>
-</section>
-
-<section id="products" class="products">
-    <h2>Our Products</h2>
-    <div class="grid">
-        <a href="/granthalay/" class="card">
-            <h3>Granthalay</h3>
-            <p>A clean, focused, and practical browsing experience.</p>
-            <span class="btn">View Details</span>
-        </a>
-        <a href="/command-calc/" class="card">
-            <h3>Command Calc</h3>
-            <p>A comprehensive Command Line Interface mathematical toolkit.</p>
-            <span class="btn">View Details</span>
-        </a>
+<!-- Home Section -->
+<main id="home" class="section">
+    <div class="hero">
+        <h1>Software made with purpose.</h1>
+        <p>Illektron Softwares is an independent initiative developing practical digital tools and applications with a focus on usability, thoughtful engineering, and continuous improvement.</p>
     </div>
-</section>
+    
+    <div class="products">
+        <h2>Our Products</h2>
+        <div class="grid">
+            <a href="#granthalay" class="card">
+                <h3>Granthalay</h3>
+                <p>A clean, focused, and practical browsing experience.</p>
+                <span class="btn">View Details</span>
+            </a>
+            <a href="#command-calc" class="card">
+                <h3>Command Calc</h3>
+                <p>A comprehensive Command Line Interface mathematical toolkit.</p>
+                <span class="btn">View Details</span>
+            </a>
+        </div>
+    </div>
+</main>
+
+<!-- Granthalay Section -->
+<main id="granthalay" class="section">
+    <div class="product-hero">
+        <h1 style="color: var(--primary-blue); font-size: 3rem; margin-bottom: 20px;">Granthalay</h1>
+        <p style="font-size: 1.2rem; color: var(--text-grey);">Coming soon.</p>
+    </div>
+</main>
+
+<!-- Command Calc Section -->
+<main id="command-calc" class="section">
+    <div class="product-hero">
+        <img src="Command calc.ico" alt="Command Calc Logo" class="product-icon">
+        <h1>Command Calc</h1>
+        <p>A Command Line Interface (CLI)-Based Mathematical Toolkit that performs complex operations beyond basic calculation.</p>
+        
+        <div class="button-group">
+            <a href="CommandCalc.exe" download class="btn">Download for Windows</a>
+            <a href="https://github.com/illektronsoftwares" target="_blank" class="btn btn-outline">View code on GitHub</a>
+        </div>
+    </div>
+
+    <div class="details">
+        <h3>Why choose Command Calc?</h3>
+        <p>Users get an interactive environment relying on Yes/No commands, numbers, and prompts. It develops a sense of nostalgia for command-based computing among the elder community, while serving as a vital tool for students (ages 10-17) studying CBSE Board level Mathematics.</p>
+        
+        <h3>Features</h3>
+        <p>Contains several modes ranging from Basic Calculator to Data Handling (Statistics) and Basic Geometry (2D and 3D shapes).</p>
+
+        <h3>Free and Open Source</h3>
+        <p>Command Calc is entirely free and open-source software, released under the terms of the <strong>Apache 2.0 License</strong>.</p>
+
+        <ul class="specs">
+            <li><strong>Release Date:</strong> December 6, 2025</li>
+            <li><strong>Version:</strong> v1.4.2</li>
+            <li><strong>Supported Platforms:</strong> Windows, MacOS, and Linux (All Distros)</li>
+            <li><strong>License:</strong> Apache 2.0</li>
+        </ul>
+    </div>
+</main>
 
 <footer>
-    <img src="/illektron_3.png" alt="Logo" style="height: 30px; margin-bottom: 15px; opacity: 0.5;">
+    <img src="illektron_3.png" alt="Logo" style="height: 30px; margin-bottom: 15px; opacity: 0.5;">
     <p>&copy; 2026 Illektron Softwares. All rights reserved.</p>
 </footer>
 
+<script>
+    function handleRouting() {
+        // Get the hash from the URL (remove the #), default to 'home'
+        let hash = window.location.hash.substring(1);
+        if (!hash) hash = 'home';
+
+        // Hide all sections
+        document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+
+        // Show the target section
+        let target = document.getElementById(hash);
+        if (target) {
+            target.classList.add('active');
+        } else {
+            // Fallback to home if hash is invalid
+            document.getElementById('home').classList.add('active');
+        }
+        
+        // Scroll to top
+        window.scrollTo(0, 0);
+    }
+
+    // Run routing when the hash changes OR when the page first loads
+    window.addEventListener('hashchange', handleRouting);
+    window.addEventListener('DOMContentLoaded', handleRouting);
+</script>
 </body>
 </html>
