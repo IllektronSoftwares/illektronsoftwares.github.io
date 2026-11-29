@@ -1,89 +1,707 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#FFFFFF">
+    <meta name="description" content="Command Calc is a free, open-source command-line mathematical toolkit by Illektron Softwares.">
+
     <title>Command Calc | Illektron Softwares</title>
+
     <style>
         :root {
-            --primary-blue: #0077b6;
-            --secondary-blue: #00b4d8;
-            --text-dark: #2b2d42;
-            --text-grey: #6c757d;
-            --bg-light: #f8f9fa;
-            --white: #ffffff;
-            --gradient: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
-        body { background-color: var(--bg-light); color: var(--text-dark); line-height: 1.6; }
-        
-        header { display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; background: var(--white); box-shadow: 0 2px 15px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; }
-        .logo img { height: 45px; transition: transform 0.3s; }
-        .logo img:hover { transform: scale(1.05); }
-        nav a { margin-left: 25px; text-decoration: none; color: var(--text-dark); font-weight: 600; font-size: 1.05rem; transition: color 0.2s; position: relative; }
-        nav a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 0; background-color: var(--primary-blue); transition: width 0.3s; }
-        nav a:hover { color: var(--primary-blue); }
-        nav a:hover::after { width: 100%; }
+            --primary-blue: #0099E5;
+            --secondary-blue: #38B7F2;
 
-        .product-hero { max-width: 900px; margin: 60px auto; text-align: center; padding: 40px 20px; background: var(--white); border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.03); }
-        .product-icon { width: 130px; margin-bottom: 25px; border-radius: 24px; box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
-        h1 { color: var(--text-dark); font-size: 3rem; margin-bottom: 20px; }
-        .product-hero p { font-size: 1.2rem; color: var(--text-grey); max-width: 700px; margin: 0 auto; }
-        
-        .details { max-width: 900px; margin: 0 auto 60px; padding: 50px; background: var(--white); border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.03); text-align: left; }
-        .details h3 { color: var(--primary-blue); font-size: 1.6rem; margin: 30px 0 15px; display: flex; align-items: center; gap: 10px; }
-        .details h3::before { content: ''; display: block; width: 4px; height: 24px; background: var(--gradient); border-radius: 2px; }
-        .details p { font-size: 1.1rem; margin-bottom: 20px; }
-        
-        .specs { list-style: none; margin-top: 40px; padding: 30px; background: var(--bg-light); border-radius: 8px; border: 1px solid #eaeaea; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
-        .specs li { font-size: 1.05rem; }
-        .specs li strong { color: var(--primary-blue); display: block; margin-bottom: 5px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; }
-        
-        .btn { display: inline-block; padding: 14px 35px; background: var(--gradient); color: var(--white); text-decoration: none; font-weight: 600; border-radius: 30px; margin-top: 25px; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 15px rgba(0,119,182,0.2); }
-        .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,119,182,0.3); }
-        .btn-outline { background: transparent; color: var(--primary-blue); border: 2px solid var(--primary-blue); box-shadow: none; }
-        .btn-outline:hover { background: var(--bg-light); box-shadow: none; }
-        .button-group { display: flex; gap: 20px; justify-content: center; margin-top: 30px; flex-wrap: wrap; }
+            --text-dark: #252B32;
+            --text-grey: #687782;
+
+            --white: #FFFFFF;
+            --light-blue: #F2FAFE;
+            --border: #E4EEF4;
+
+            --gradient: linear-gradient(
+                135deg,
+                var(--primary-blue),
+                var(--secondary-blue)
+            );
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", system-ui, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            background: var(--white);
+            color: var(--text-dark);
+            line-height: 1.75;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        a:focus-visible {
+            outline: 3px solid var(--primary-blue);
+            outline-offset: 4px;
+        }
+
+        /* Navigation */
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 15px 6%;
+
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 45px;
+            max-width: 220px;
+            object-fit: contain;
+
+            transition: transform 0.3s ease;
+        }
+
+        .logo img:hover {
+            transform: scale(1.04);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+
+            font-weight: 600;
+            font-size: 0.95rem;
+
+            transition: color 0.2s ease;
+
+            position: relative;
+        }
+
+        nav a::after {
+            content: "";
+
+            position: absolute;
+            width: 0;
+            height: 2px;
+
+            bottom: -6px;
+            left: 0;
+
+            background: var(--primary-blue);
+
+            transition: width 0.25s ease;
+        }
+
+        nav a:hover {
+            color: var(--primary-blue);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Product Hero */
+
+        .product-hero {
+            text-align: center;
+
+            padding: 85px 25px 90px;
+
+            background:
+                radial-gradient(
+                    circle at top,
+                    #EAF8FF 0%,
+                    #FFFFFF 65%
+                );
+
+            border-bottom: 1px solid var(--border);
+        }
+
+        .eyebrow {
+            display: inline-block;
+
+            color: var(--primary-blue);
+
+            font-size: 0.85rem;
+            font-weight: 700;
+
+            letter-spacing: 2px;
+            text-transform: uppercase;
+
+            margin-bottom: 25px;
+        }
+
+        .product-icon {
+            width: 115px;
+            height: 115px;
+
+            object-fit: contain;
+
+            display: block;
+
+            margin: 0 auto 25px;
+
+            border-radius: 24px;
+
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.09);
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 6vw, 3.8rem);
+
+            line-height: 1.15;
+            letter-spacing: -1.5px;
+
+            margin-bottom: 20px;
+        }
+
+        h1 span {
+            background: var(--gradient);
+
+            -webkit-background-clip: text;
+            background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+        }
+
+        .product-hero p {
+            max-width: 720px;
+
+            margin: 0 auto;
+
+            color: var(--text-grey);
+            font-size: 1.15rem;
+        }
+
+        /* Buttons */
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+
+            gap: 15px;
+
+            margin-top: 35px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+
+            padding: 13px 28px;
+
+            background: var(--gradient);
+            color: var(--white);
+
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+
+            border-radius: 30px;
+
+            box-shadow: 0 5px 16px rgba(0, 153, 229, 0.2);
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+
+            box-shadow: 0 8px 24px rgba(0, 153, 229, 0.3);
+        }
+
+        .btn-outline {
+            background: var(--white);
+
+            color: var(--primary-blue);
+
+            border: 1px solid #CDEAF9;
+
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: var(--light-blue);
+            box-shadow: none;
+        }
+
+        /* Details */
+
+        .details {
+            max-width: 950px;
+
+            margin: 65px auto;
+
+            padding: 50px;
+
+            background: var(--white);
+
+            border: 1px solid var(--border);
+            border-radius: 14px;
+
+            box-shadow: 0 8px 28px rgba(20, 65, 90, 0.04);
+        }
+
+        .section {
+            margin-bottom: 45px;
+        }
+
+        .section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section h2 {
+            font-size: 1.8rem;
+
+            letter-spacing: -0.5px;
+
+            margin-bottom: 18px;
+
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section h2::before {
+            content: "";
+
+            display: block;
+
+            width: 4px;
+            height: 27px;
+
+            background: var(--gradient);
+
+            border-radius: 3px;
+        }
+
+        .section p {
+            color: var(--text-grey);
+
+            font-size: 1.05rem;
+
+            margin-bottom: 15px;
+        }
+
+        .section p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Specifications */
+
+        .specs {
+            list-style: none;
+
+            display: grid;
+
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(min(100%, 220px), 1fr)
+            );
+
+            gap: 20px;
+
+            padding: 30px;
+
+            margin-top: 40px;
+
+            background: var(--light-blue);
+
+            border: 1px solid #DDEFF9;
+            border-radius: 12px;
+        }
+
+        .specs li {
+            color: var(--text-dark);
+            font-size: 1rem;
+        }
+
+        .specs li strong {
+            display: block;
+
+            color: var(--primary-blue);
+
+            font-size: 0.8rem;
+
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+
+            margin-bottom: 5px;
+        }
+
+        /* Closing */
+
+        .closing {
+            text-align: center;
+
+            padding: 65px 25px;
+
+            background: var(--light-blue);
+
+            border-top: 1px solid var(--border);
+        }
+
+        .closing h2 {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .closing h2 span {
+            color: var(--primary-blue);
+        }
+
+        .closing p {
+            max-width: 600px;
+
+            margin: 0 auto 25px;
+
+            color: var(--text-grey);
+        }
+
+        /* Footer */
+
+        footer {
+            text-align: center;
+
+            padding: 40px 20px;
+
+            border-top: 1px solid var(--border);
+
+            color: var(--text-grey);
+        }
+
+        footer img {
+            height: 38px;
+            max-width: 180px;
+
+            object-fit: contain;
+
+            margin-bottom: 15px;
+
+            opacity: 0.65;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+        }
+
+        /* Mobile */
+
+        @media (max-width: 650px) {
+            header {
+                padding: 14px 5%;
+
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .logo img {
+                height: 38px;
+            }
+
+            nav {
+                width: 100%;
+
+                justify-content: center;
+                flex-wrap: wrap;
+
+                gap: 15px;
+            }
+
+            nav a {
+                font-size: 0.82rem;
+            }
+
+            .product-hero {
+                padding: 65px 22px;
+            }
+
+            .product-icon {
+                width: 95px;
+                height: 95px;
+            }
+
+            .product-hero p {
+                font-size: 1rem;
+            }
+
+            .button-group {
+                flex-direction: column;
+                align-items: stretch;
+
+                max-width: 300px;
+                margin: 30px auto 0;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .details {
+                margin: 30px 5%;
+
+                padding: 30px 22px;
+            }
+
+            .section {
+                margin-bottom: 38px;
+            }
+
+            .section h2 {
+                font-size: 1.5rem;
+            }
+
+            .section p {
+                font-size: 1rem;
+            }
+
+            .specs {
+                padding: 22px;
+                gap: 18px;
+            }
+
+            .closing {
+                padding: 55px 22px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
     </style>
 </head>
+
 <body>
-    <header>
-        <a href="/"><img src="/illektron_3.png" alt="Illektron Softwares"></a>
-        <nav>
-            <a href="/">Home</a>
-            <a href="/granthalay/">Granthalay</a>
-            <a href="/command-calc/">Command Calc</a>
-            <a href="https://github.com/illektronsoftwares" target="_blank">GitHub</a>
-        </nav>
-    </header>
 
-    <div class="product-hero">
-        <img src="/Command calc.ico" alt="Command Calc Logo" class="product-icon">
-        <h1>Command Calc</h1>
-        <p>A Command Line Interface (CLI)-Based Mathematical Toolkit that performs complex operations beyond basic calculation.</p>
-        
+<header>
+
+    <a href="/" class="logo" aria-label="Illektron Softwares home">
+        <img src="/illektron_3.png" alt="Illektron Softwares">
+    </a>
+
+    <nav aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/granthalay/">Granthalay</a>
+        <a href="/command-calc/" aria-current="page">Command Calc</a>
+        <a href="https://github.com/illektronsoftwares"
+           target="_blank"
+           rel="noopener noreferrer">
+            GitHub
+        </a>
+    </nav>
+
+</header>
+
+<main>
+
+    <!-- Product Hero -->
+
+    <section class="product-hero">
+
+        <span class="eyebrow">Illektron Softwares Product</span>
+
+        <img
+            src="/Command%20calc.ico"
+            alt="Command Calc application icon"
+            class="product-icon"
+        >
+
+        <h1>
+            Command <span>Calc.</span>
+        </h1>
+
+        <p>
+            A Command Line Interface (CLI)-based mathematical toolkit
+            that performs complex operations beyond basic calculation.
+        </p>
+
         <div class="button-group">
-            <a href="/CommandCalc.zip" download class="btn">Download for Windows</a>
-            <a href="https://github.com/Krishnamc-Illektron/1.Command-Calc_Illektron-Softwares" target="_blank" class="btn btn-outline">View code on GitHub</a>
-        </div>
-    </div>
 
-    <div class="details">
-        <h3>Why choose Command Calc?</h3>
-        <p>Users get an interactive environment relying on Yes/No commands, numbers, and prompts. It develops a sense of nostalgia for command-based computing among the elder community, while serving as a vital tool for students (ages 10-17) studying CBSE Board level Mathematics.</p>
-        
-        <h3>Features</h3>
-        <p>Contains several modes ranging from Basic Calculator to Data Handling (Statistics) and Basic Geometry (2D and 3D shapes).</p>
-        
-        <h3>Free and Open Source</h3>
-        <p>Command Calc is entirely free and open-source software, released under the terms of the <strong>Apache 2.0 License</strong>.</p>
+            <a href="/CommandCalc.zip" download class="btn">
+                Download for Windows ↓
+            </a>
+
+            <a
+                href="https://github.com/Krishnamc-Illektron/1.Command-Calc_Illektron-Softwares"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline"
+            >
+                View Code on GitHub →
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- Product Details -->
+
+    <section class="details">
+
+        <div class="section">
+
+            <h2>Why Command Calc?</h2>
+
+            <p>
+                Command Calc provides an interactive environment
+                built around simple Yes/No commands, numerical inputs,
+                and guided prompts.
+            </p>
+
+            <p>
+                Its command-based interface brings back the simplicity
+                and nostalgia of traditional computing while offering
+                a practical mathematical toolkit for students.
+            </p>
+
+            <p>
+                It is designed with school-level mathematics in mind,
+                making mathematical operations accessible through
+                a straightforward command-line experience.
+            </p>
+
+        </div>
+
+        <div class="section">
+
+            <h2>Features</h2>
+
+            <p>
+                Command Calc includes multiple modes covering a range
+                of mathematical operations.
+            </p>
+
+            <p>
+                These include a Basic Calculator, Data Handling
+                and Statistics, and Basic Geometry covering
+                two-dimensional and three-dimensional shapes.
+            </p>
+
+        </div>
+
+        <div class="section">
+
+            <h2>Free and Open Source</h2>
+
+            <p>
+                Command Calc is completely free and open-source software,
+                released under the terms of the
+                <strong>Apache License 2.0</strong>.
+            </p>
+
+            <p>
+                Its source code is publicly available on GitHub,
+                allowing developers and interested users to explore
+                the project.
+            </p>
+
+        </div>
+
+        <!-- Specifications -->
 
         <ul class="specs">
-            <li><strong>Release Date:</strong> <span>December 6, 2025</span></li>
-            <li><strong>Version:</strong> <span>v1.4.2</span></li>
-            <li><strong>Supported Platforms:</strong> <span>Windows, MacOS, and Linux</span></li>
-            <li><strong>License:</strong> <span>Apache 2.0</span></li>
+
+            <li>
+                <strong>Release Date</strong>
+                <span>December 6, 2025</span>
+            </li>
+
+            <li>
+                <strong>Version</strong>
+                <span>v1.4.2</span>
+            </li>
+
+            <li>
+                <strong>Supported Platforms</strong>
+                <span>Windows, macOS, and Linux</span>
+            </li>
+
+            <li>
+                <strong>License</strong>
+                <span>Apache License 2.0</span>
+            </li>
+
         </ul>
-    </div>
+
+    </section>
+
+    <!-- Closing -->
+
+    <section class="closing">
+
+        <h2>
+            Simple commands.
+            <span>Powerful possibilities.</span>
+        </h2>
+
+        <p>
+            Explore Command Calc, discover its capabilities,
+            and experience mathematics through a command-line interface.
+        </p>
+
+        <a href="/CommandCalc.zip" download class="btn">
+            Get Command Calc →
+        </a>
+
+    </section>
+
+</main>
+
+<!-- Footer -->
+
+<footer>
+
+    <img
+        src="/illektron_3.png"
+        alt="Illektron Softwares logo"
+    >
+
+    <p>
+        &copy; 2026 Illektron Softwares. All rights reserved.
+    </p>
+
+</footer>
+
 </body>
 </html>
