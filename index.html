@@ -13,19 +13,12 @@
         :root {
             --primary-blue: #0099E5;
             --secondary-blue: #38B7F2;
-
             --text-dark: #252B32;
             --text-grey: #687782;
-
             --white: #FFFFFF;
             --light-blue: #F2FAFE;
             --border: #E4EEF4;
-
-            --gradient: linear-gradient(
-                135deg,
-                var(--primary-blue),
-                var(--secondary-blue)
-            );
+            --gradient: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
         }
 
         * {
@@ -61,12 +54,9 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-
             padding: 15px 6%;
-
             background: var(--white);
             border-bottom: 1px solid var(--border);
-
             position: sticky;
             top: 0;
             z-index: 100;
@@ -93,7 +83,6 @@
             height: 50px;
             max-width: 50px;
             object-fit: contain;
-
             transition: transform 0.3s ease;
         }
 
@@ -110,27 +99,20 @@
         nav a {
             text-decoration: none;
             color: var(--text-dark);
-
             font-weight: 600;
             font-size: 0.95rem;
-
             transition: color 0.2s ease;
-
             position: relative;
         }
 
         nav a::after {
             content: "";
-
             position: absolute;
             width: 0;
             height: 2px;
-
             bottom: -6px;
             left: 0;
-
             background: var(--primary-blue);
-
             transition: width 0.25s ease;
         }
 
@@ -146,24 +128,16 @@
 
         .hero {
             text-align: center;
-
             padding: 110px 25px 100px;
-
-            background:
-                radial-gradient(
-                    circle at top,
-                    #EAF8FF 0%,
-                    #FFFFFF 65%
-                );
-
+            background: radial-gradient(circle at top, #EAF8FF 0%, #FFFFFF 65%);
             border-bottom: 1px solid var(--border);
         }
 
         .hero-brand-logo {
             display: block;
             width: auto;
-            height: 68px;
-            max-width: min(220px, 70vw);
+            height: 90px;
+            max-width: min(260px, 80vw);
             object-fit: contain;
             margin: 0 auto 24px;
         }
@@ -171,26 +145,20 @@
         h1 {
             font-size: clamp(2.5rem, 6vw, 4.2rem);
             line-height: 1.15;
-
             letter-spacing: -1.8px;
-
             margin-bottom: 25px;
         }
 
         h1 span {
             background: var(--gradient);
-
             -webkit-background-clip: text;
             background-clip: text;
-
             -webkit-text-fill-color: transparent;
         }
 
         .hero p {
             max-width: 720px;
-
             margin: 0 auto;
-
             color: var(--text-grey);
             font-size: 1.15rem;
         }
@@ -201,9 +169,7 @@
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
-
             gap: 15px;
-
             margin-top: 35px;
         }
 
@@ -212,38 +178,28 @@
             align-items: center;
             justify-content: center;
             gap: 10px;
-
             padding: 13px 28px;
-
             border-radius: 30px;
-
             text-decoration: none;
             font-weight: 700;
             font-size: 0.95rem;
-
-            transition:
-                transform 0.2s ease,
-                box-shadow 0.2s ease,
-                background 0.2s ease;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
         }
 
         .button-primary {
             background: var(--gradient);
             color: var(--white);
-
             box-shadow: 0 5px 16px rgba(0, 153, 229, 0.2);
         }
 
         .button-primary:hover {
             transform: translateY(-2px);
-
             box-shadow: 0 8px 24px rgba(0, 153, 229, 0.3);
         }
 
         .button-secondary {
             background: var(--white);
             color: var(--primary-blue);
-
             border: 1px solid #CDEAF9;
         }
 
@@ -256,15 +212,12 @@
 
         .products {
             padding: 85px 6%;
-
             text-align: center;
         }
 
         .section-heading {
             font-size: clamp(2rem, 4vw, 2.6rem);
-
             letter-spacing: -1px;
-
             margin-bottom: 15px;
         }
 
@@ -274,79 +227,51 @@
 
         .section-description {
             max-width: 650px;
-
             margin: 0 auto 45px;
-
             color: var(--text-grey);
             font-size: 1.05rem;
         }
 
         .grid {
             display: grid;
-
-            grid-template-columns: repeat(
-                auto-fit,
-                minmax(min(100%, 300px), 1fr)
-            );
-
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
             gap: 25px;
-
             max-width: 1000px;
-
             margin: 0 auto;
         }
 
         .card {
             padding: 40px 35px;
-
             background: var(--white);
-
             border-radius: 12px;
-
             text-decoration: none;
             color: inherit;
-
             border: 1px solid var(--border);
-
             box-shadow: 0 8px 28px rgba(20, 65, 90, 0.05);
-
             display: flex;
             flex-direction: column;
             align-items: center;
-
             min-height: 350px;
-
             position: relative;
             overflow: hidden;
-
-            transition:
-                transform 0.3s ease,
-                box-shadow 0.3s ease,
-                border-color 0.3s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
         }
 
         .card::before {
             content: "";
-
             position: absolute;
             top: 0;
             left: 0;
-
             width: 100%;
             height: 4px;
-
             background: var(--gradient);
-
             opacity: 0;
-
             transition: opacity 0.3s ease;
         }
 
         .card:hover {
             transform: translateY(-7px);
-
             box-shadow: 0 18px 40px rgba(0, 153, 229, 0.12);
-
             border-color: #C8E9F9;
         }
 
@@ -359,32 +284,23 @@
         .card-icon {
             height: 75px;
             width: 75px;
-
             object-fit: contain;
-
             margin-bottom: 25px;
-
             border-radius: 16px;
-
             box-shadow: 0 5px 18px rgba(0, 0, 0, 0.07);
         }
 
         .card h3 {
             font-size: 1.8rem;
-
             color: var(--primary-blue);
-
             margin-bottom: 15px;
         }
 
         .card p {
             color: var(--text-grey);
-
             font-size: 1rem;
             line-height: 1.8;
-
             margin-bottom: 30px;
-
             flex-grow: 1;
         }
 
@@ -393,21 +309,14 @@
             align-items: center;
             justify-content: center;
             gap: 10px;
-
             padding: 12px 25px;
-
             background: var(--gradient);
             color: var(--white);
-
             border-radius: 30px;
-
             font-weight: 700;
             font-size: 0.9rem;
-
             margin-top: auto;
-
             box-shadow: 0 5px 16px rgba(0, 153, 229, 0.2);
-
             transition: box-shadow 0.2s ease;
         }
 
@@ -424,26 +333,20 @@
 
         .about {
             padding: 80px 6%;
-
             background: var(--light-blue);
-
             border-top: 1px solid var(--border);
             border-bottom: 1px solid var(--border);
         }
 
         .about-content {
             max-width: 850px;
-
             margin: 0 auto;
-
             text-align: center;
         }
 
         .about h2 {
             font-size: clamp(2rem, 4vw, 2.5rem);
-
             letter-spacing: -1px;
-
             margin-bottom: 25px;
         }
 
@@ -453,24 +356,17 @@
 
         .about p {
             color: var(--text-grey);
-
             font-size: 1.05rem;
-
             margin-bottom: 20px;
         }
 
         .about-link {
             display: inline-block;
-
             margin-top: 15px;
-
             color: var(--primary-blue);
-
             text-decoration: none;
             font-weight: 700;
-
             border-bottom: 2px solid transparent;
-
             transition: border-color 0.2s ease;
         }
 
@@ -482,15 +378,12 @@
 
         .closing {
             text-align: center;
-
             padding: 85px 25px;
         }
 
         .closing h2 {
             font-size: clamp(2rem, 4vw, 2.7rem);
-
             letter-spacing: -1px;
-
             margin-bottom: 20px;
         }
 
@@ -500,9 +393,7 @@
 
         .closing p {
             color: var(--text-grey);
-
             max-width: 650px;
-
             margin: 0 auto 30px;
         }
 
@@ -510,20 +401,15 @@
 
         footer {
             text-align: center;
-
             padding: 45px 20px;
-
             border-top: 1px solid var(--border);
-
             color: var(--text-grey);
         }
 
         footer img {
             height: 38px;
             max-width: 180px;
-
             object-fit: contain;
-
             margin-bottom: 15px;
             opacity: 0.65;
         }
@@ -537,7 +423,6 @@
         @media (max-width: 600px) {
             header {
                 padding: 14px 5%;
-
                 flex-wrap: wrap;
                 gap: 15px;
             }
@@ -547,7 +432,8 @@
             }
 
             .hero-brand-logo {
-                height: 58px;
+                height: 78px;
+                max-width: min(240px, 80vw);
             }
 
             nav {
