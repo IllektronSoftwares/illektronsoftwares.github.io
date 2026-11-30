@@ -75,11 +75,23 @@
         .logo {
             display: inline-flex;
             align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .brand-name {
+            color: var(--text-dark);
+            font-family: "Segoe UI", system-ui, sans-serif;
+            font-size: 21px;
+            font-weight: 700;
+            letter-spacing: 0;
+            white-space: nowrap;
         }
 
         .logo img {
-            height: 45px;
-            max-width: 220px;
+            width: 42px;
+            height: 42px;
+            max-width: 42px;
             object-fit: contain;
 
             transition: transform 0.3s ease;
@@ -147,18 +159,13 @@
             border-bottom: 1px solid var(--border);
         }
 
-        .eyebrow {
-            display: inline-block;
-
-            color: var(--primary-blue);
-
-            font-size: 0.85rem;
-            font-weight: 700;
-
-            letter-spacing: 2px;
-            text-transform: uppercase;
-
-            margin-bottom: 20px;
+        .hero-brand-logo {
+            display: block;
+            width: auto;
+            height: 68px;
+            max-width: min(220px, 70vw);
+            object-fit: contain;
+            margin: 0 auto 24px;
         }
 
         h1 {
@@ -536,8 +543,17 @@
             }
 
             .logo img {
+                width: 38px;
                 height: 38px;
-                max-width: 180px;
+                max-width: 38px;
+            }
+
+            .brand-name {
+                font-size: 21px;
+            }
+
+            .hero-brand-logo {
+                height: 58px;
             }
 
             nav {
@@ -618,7 +634,8 @@
 
 <header>
     <a href="/" class="logo" aria-label="Illektron Softwares home">
-        <img src="/illektron_3.png" alt="Illektron Softwares">
+        <img src="/illektron_3.png" alt="">
+        <span class="brand-name">ILLEKTRON SOFTWARES</span>
     </a>
 
     <nav aria-label="Main navigation">
@@ -633,7 +650,7 @@
     <!-- Hero Section -->
 
     <section class="hero">
-        <span class="eyebrow">Independent Software Initiative</span>
+        <img class="hero-brand-logo" src="/illektron_3.png" alt="Illektron logo">
 
         <h1>
             Software made with
