@@ -50,437 +50,115 @@
             outline-offset: 4px;
         }
 
-        /* NAVIGATION — IDENTICAL TO HOMEPAGE */
-
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 6%;
-            background: var(--white);
-            border-bottom: 1px solid var(--border);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .logo {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-        }
-
-        .brand-name {
-            color: var(--text-dark);
-            font-family: "Segoe UI", system-ui, sans-serif;
-            font-size: 21px;
-            font-weight: 700;
-            letter-spacing: 0;
-            white-space: nowrap;
-        }
-
-        .logo img {
-            width: 50px;
-            height: 50px;
-            max-width: 50px;
-            object-fit: contain;
-            transition: transform 0.3s ease;
-        }
-
-        .logo img:hover {
-            transform: scale(1.04);
-        }
-
-        nav {
-            display: flex;
-            align-items: center;
-            gap: 30px;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: var(--text-dark);
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: color 0.2s ease;
-            position: relative;
-        }
-
-        nav a::after {
-            content: "";
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -6px;
-            left: 0;
-            background: var(--primary-blue);
-            transition: width 0.25s ease;
-        }
-
-        nav a:hover {
-            color: var(--primary-blue);
-        }
-
-        nav a:hover::after {
-            width: 100%;
-        }
-
-        /* HERO */
-
-        .hero {
-            text-align: center;
-            padding: 100px 25px 90px;
-            background: radial-gradient(circle at top, #EAF8FF 0%, #FFFFFF 65%);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .hero-content {
-            max-width: 850px;
-            margin: 0 auto;
-        }
-
-        .product-icon {
-            display: block;
-            width: 85px;
-            height: 85px;
-            object-fit: contain;
-            margin: 0 auto 24px;
-        }
-
-        .eyebrow {
-            display: inline-block;
-            color: var(--primary-blue);
-            font-size: 0.85rem;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-top: 12px;
-        }
-
-        h1 {
-            font-size: clamp(2.5rem, 6vw, 4.2rem);
-            line-height: 1.15;
-            letter-spacing: -1.8px;
-            margin-bottom: 0;
-        }
-
-        h1 span {
-            background: var(--gradient);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero-description {
-            max-width: 720px;
-            margin: 25px auto 0;
-            color: var(--text-grey);
-            font-size: 1.15rem;
-        }
-
-        /* BUTTONS */
-
-        .hero-buttons {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 15px;
-            margin-top: 35px;
-        }
-
-        .button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            padding: 13px 28px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 0.95rem;
-            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-        }
-
-        .button-primary {
-            background: var(--gradient);
-            color: var(--white);
-            box-shadow: 0 5px 16px rgba(0, 153, 229, 0.2);
-        }
-
-        .button-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(0, 153, 229, 0.3);
-        }
-
-        .button-secondary {
-            background: var(--white);
-            color: var(--primary-blue);
-            border: 1px solid #CDEAF9;
-        }
-
-        .button-secondary:hover {
-            background: var(--light-blue);
-            transform: translateY(-2px);
-        }
-
-        /* PRODUCT SPECIFICATIONS */
-
-        .product-specs {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 18px;
-            max-width: 760px;
-            margin: 40px auto 0;
-            text-align: left;
-        }
-
-        .spec-item {
-            padding: 22px 24px;
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            box-shadow: 0 8px 28px rgba(20, 65, 90, 0.05);
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
-
-        .spec-item:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 15px 35px rgba(0, 153, 229, 0.1);
-        }
-
-        .spec-item span {
-            color: var(--text-grey);
-            font-size: 0.9rem;
-        }
-
-        .spec-item strong {
-            color: var(--primary-blue);
-            font-size: 1rem;
-        }
-
-        /* GENERAL SECTIONS */
-
-        section {
-            padding: 80px 6%;
-        }
-
-        .section-heading {
-            font-size: clamp(2rem, 4vw, 2.6rem);
-            letter-spacing: -1px;
-            margin-bottom: 15px;
-            text-align: center;
-        }
-
-        .section-description {
-            max-width: 650px;
-            margin: 0 auto 45px;
-            color: var(--text-grey);
-            font-size: 1.05rem;
-            text-align: center;
-        }
-
-        /* ABOUT */
-
-        .about-section {
-            padding: 80px 6%;
-            background: var(--light-blue);
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .about-content {
-            max-width: 850px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .about-section h2 {
-            font-size: clamp(2rem, 4vw, 2.5rem);
-            letter-spacing: -1px;
-            margin-bottom: 25px;
-        }
-
-        .about-section h2 span {
-            color: var(--primary-blue);
-        }
-
-        .about-content p {
-            color: var(--text-grey);
-            font-size: 1.05rem;
-            margin-bottom: 20px;
-        }
-
-        /* FEATURES */
-
-        .features-section {
-            background: var(--white);
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-            gap: 25px;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .feature-card {
-            padding: 35px 30px;
-            background: var(--white);
-            border-radius: 12px;
-            border: 1px solid var(--border);
-            box-shadow: 0 8px 28px rgba(20, 65, 90, 0.05);
-            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-7px);
-            box-shadow: 0 18px 40px rgba(0, 153, 229, 0.12);
-            border-color: #C8E9F9;
-        }
-
-        .feature-card h3 {
-            color: var(--primary-blue);
-            font-size: 1.3rem;
-            margin-bottom: 12px;
-        }
-
-        .feature-card p {
-            color: var(--text-grey);
-            font-size: 1rem;
-            line-height: 1.8;
-        }
-
-        /* OPEN SOURCE */
-
-        .opensource-section {
-            text-align: center;
-            padding: 85px 25px;
-            background: var(--light-blue);
-            border-top: 1px solid var(--border);
-        }
-
-        .opensource-box {
-            max-width: 850px;
-            margin: 0 auto;
-        }
-
-        .opensource-box h2 {
-            font-size: clamp(2rem, 4vw, 2.7rem);
-            letter-spacing: -1px;
-            margin-bottom: 20px;
-        }
-
-        .opensource-box h2 span {
-            color: var(--primary-blue);
-        }
-
-        .opensource-box p {
-            color: var(--text-grey);
-            max-width: 650px;
-            margin: 0 auto 30px;
-        }
-
-        /* FOOTER */
-
-        footer {
-            text-align: center;
-            padding: 45px 20px;
-            border-top: 1px solid var(--border);
-            color: var(--text-grey);
-        }
-
-        footer img {
-            height: 38px;
-            max-width: 180px;
-            object-fit: contain;
-            margin-bottom: 15px;
-            opacity: 0.65;
-        }
-
-        footer p {
-            font-size: 0.9rem;
-        }
-
-        /* MOBILE — EXACT HOMEPAGE STANDARD */
-
-        @media (max-width: 600px) {
-            header {
-                padding: 14px 5%;
-                flex-wrap: wrap;
-                gap: 15px;
-            }
-
-            .brand-name {
-                font-size: 21px;
-            }
-
-            nav {
-                gap: 18px;
-            }
-
-            nav a {
-                font-size: 0.85rem;
-            }
-
-            .hero {
-                padding: 75px 22px;
-            }
-
-            h1 {
-                font-size: 2.5rem;
-                letter-spacing: -1.2px;
-            }
-
-            .hero-description {
-                font-size: 1rem;
-            }
-
-            .product-specs {
-                grid-template-columns: 1fr;
-            }
-
-            section {
-                padding: 60px 5%;
-            }
-
-            .about-section {
-                padding: 60px 22px;
-            }
-
-            .opensource-section {
-                padding: 65px 22px;
-            }
-        }
-
-        @media (max-width: 380px) {
-            header {
-                justify-content: center;
-            }
-
-            nav {
-                width: 100%;
-                justify-content: center;
-                gap: 20px;
-            }
-
-            h1 {
-                font-size: 2.1rem;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
-                scroll-behavior: auto !important;
-                transition-duration: 0.01ms !important;
-            }
-        }
+        /* NAVIGATION — EXACT HOMEPAGE TASKBAR */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 6%;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.brand-name {
+    color: var(--text-dark);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 0;
+    white-space: nowrap;
+}
+
+.logo img {
+    width: 50px;
+    height: 50px;
+    max-width: 50px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.logo img:hover {
+    transform: scale(1.04);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+    position: relative;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -6px;
+    left: 0;
+    background: var(--primary-blue);
+    transition: width 0.25s ease;
+}
+
+nav a:hover {
+    color: var(--primary-blue);
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* HOMEPAGE MOBILE TASKBAR */
+
+@media (max-width: 600px) {
+    header {
+        padding: 14px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .brand-name {
+        font-size: 21px;
+    }
+
+    nav {
+        gap: 18px;
+    }
+
+    nav a {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 380px) {
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        width: 100%;
+        justify-content: center;
+        gap: 20px;
+    }
+}
     </style>
 </head>
 
