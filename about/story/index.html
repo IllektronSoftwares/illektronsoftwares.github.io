@@ -15,15 +15,19 @@ body{background:var(--white);color:var(--text-dark);line-height:1.75}
 a{color:inherit}
 a:focus-visible{outline:3px solid var(--primary-blue);outline-offset:4px}
 .container{width:88%;max-width:1100px;margin:0 auto}
+
+/* Header - matching homepage */
 header{display:flex;justify-content:space-between;align-items:center;padding:15px 6%;background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
-.logo{display:inline-flex;align-items:center;text-decoration:none}
-.logo img{height:45px;max-width:220px;object-fit:contain;transition:transform .3s ease}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo img{width:42px;height:42px;object-fit:contain;transition:transform .3s ease}
 .logo img:hover{transform:scale(1.04)}
+.brand-name{color:var(--text-dark);font-size:21px;font-weight:700;letter-spacing:0}
 nav{display:flex;align-items:center;gap:30px}
 nav a{text-decoration:none;color:var(--text-dark);font-weight:600;font-size:.95rem;transition:color .2s ease;position:relative;white-space:nowrap}
 nav a::after{content:"";position:absolute;width:0;height:2px;bottom:-6px;left:0;background:var(--primary-blue);transition:width .25s ease}
 nav a:hover,nav a[aria-current=page]{color:var(--primary-blue)}
 nav a:hover::after,nav a[aria-current=page]::after{width:100%}
+
 .page-hero{text-align:center;padding:90px 25px 75px;background:radial-gradient(circle at top,#EAF8FF 0%,#FFFFFF 65%);border-bottom:1px solid var(--border)}
 .eyebrow{display:inline-block;color:var(--primary-blue);font-size:.85rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px}
 h1{font-size:clamp(2.5rem,6vw,4rem);line-height:1.15;letter-spacing:-1.8px;margin-bottom:22px}
@@ -64,18 +68,37 @@ footer a{color:var(--primary-blue);text-decoration:none;font-weight:600}
 .closing-quote{margin:35px 0;padding:25px 28px;border-left:4px solid var(--primary-blue);background:var(--light-blue);border-radius:0 12px 12px 0;color:var(--text-dark);font-weight:700}
 .return-link{display:inline-block;margin:12px 0 20px;color:var(--primary-blue);text-decoration:none;font-weight:700}
 .return-link:hover{text-decoration:underline}
-@media(max-width:600px){header{padding:14px 5%;flex-wrap:wrap;gap:15px;justify-content:center}.logo img{height:38px;max-width:180px}nav{width:100%;justify-content:center;gap:22px;flex-wrap:wrap}nav a{font-size:.85rem}.page-hero{padding:70px 20px 60px}.content-section{padding:55px 5%}.info-card{padding:25px 22px}.story-card{padding:24px 21px}.story-card h2{font-size:1.35rem}.story-arrow{font-size:1.6rem}.article{padding:45px 0 35px}.article h2{font-size:1.35rem}}
+
+@media(max-width:600px){
+header{padding:15px 5%;flex-wrap:wrap;gap:15px}
+.brand-name{font-size:18px}
+nav{gap:18px}
+nav a{font-size:.85rem}
+.page-hero{padding:70px 20px 60px}
+.content-section{padding:55px 5%}
+.info-card{padding:25px 22px}
+.story-card{padding:24px 21px}
+.story-card h2{font-size:1.35rem}
+.story-arrow{font-size:1.6rem}
+.article{padding:45px 0 35px}
+.article h2{font-size:1.35rem}
+}
 </style>
 </head>
 <body>
+
 <header>
-<a class="logo" href="/" aria-label="Illektron Softwares"><img src="/illektron_3.png" alt="Illektron Softwares"></a>
+<a href="/" class="logo">
+<img src="/illektron_3.png" alt="Illektron Logo">
+<span class="brand-name">ILLEKTRON SOFTWARES</span>
+</a>
 <nav aria-label="Main navigation">
-<a href="/" >Home</a>
+<a href="/">Home</a>
 <a href="/#products">Products</a>
-<a href="/about/" >About Us</a>
+<a href="/about/">About Us</a>
 </nav>
 </header>
+
 <main>
 
 <section class="content-section">
@@ -83,12 +106,15 @@ footer a{color:var(--primary-blue);text-decoration:none;font-weight:600}
 <div class="eyebrow">Our Beginnings</div>
 <h1>The Story of <span>Aavirbhava</span></h1>
 <p class="subtitle">From a school project to Illektron Softwares.</p>
+
 <p>Every idea has a beginning. Some begin with a carefully prepared plan, while others emerge unexpectedly from a moment of frustration, curiosity or determination. The story of Illektron is one such journey. It did not begin as a software company, nor was it originally intended to become one. Its beginnings can be traced back to a school project, an ambition inspired by India's achievements in space exploration, a handmade electric fan and a name that eventually became much more than just a name.</p>
+
 <h2>The First Idea</h2>
 <p>In 2023, India's Chandrayaan mission successfully reached the Moon. The achievement sparked an interest in creating something of my own. I imagined building a small moon rover as a personal project. It was an ambitious idea, especially considering the resources and experience I had at the time.</p>
 <p>Around this period, in ninth grade, our school organised the Aavirbhava event on 9 January 2024. As part of the event, we were assigned a group project involving different subjects.</p>
 <p>For Social Science, the topic was <em>Gurukul System vs. Modern Education System</em>. I participated in the presentation and designed a model of a modern school building. For Mathematics, we worked on example problems. For Science, our project focused on drip irrigation. I contributed my DC water pump to the science project, but unfortunately, it was stolen by someone after the event.</p>
 <p>The modern school model I designed still exists today. Interestingly, it remains on the very same computer desk where Illektron Softwares would eventually come into existence.</p>
+
 <h2>An Idea Born Out of Frustration</h2>
 <p>During the school project, I felt sidelined by my teammates when it came to the electrical work. Rather than simply accepting that situation, I decided that I wanted to build something independently.</p>
 <p>The moon rover was still in my mind, but I eventually decided to start smaller. I chose to make a handmade electric fan.</p>
@@ -97,12 +123,14 @@ footer a{color:var(--primary-blue);text-decoration:none;font-weight:600}
 <p>Looking back, those experiences were important reminders that curiosity and experimentation must always be accompanied by responsibility and electrical safety.</p>
 <p>The fan itself never became the invention I had imagined. Its motor failed repeatedly, its structure was unreliable, and the project never reached the result I wanted.</p>
 <p>But something else emerged from it.</p>
+
 <h2>The Birth of Illektron</h2>
 <p>The name written on that handmade fan was <strong>Illektron</strong>.</p>
 <p>I chose it because it represented electrons and electricity, reflecting the electrical nature of the project. Although the fan did not succeed, I liked the name and decided to retain it.</p>
 <p>Around that time, I also created a simple logo by combining the letters I, K and T. It was initially drawn on a blue background using a black CD marker. The design was largely accidental. I had not set out to create a logo with a deep philosophy behind it.</p>
 <p>Only months later, after the Aavirbhava event, did I recognise something meaningful in the design: the combined structure of the letters represented stability and structure. What began as an accidental design had acquired a meaning that made me want to preserve it.</p>
 <p>The name and logo stayed with me long after the fan was abandoned. I did not know what Illektron would eventually become. I only knew that I wanted to do something with it someday.</p>
+
 <h2>From Illektron to Illektron Softwares</h2>
 <p>Time passed, and the original electrical-project identity remained in my memory. Eventually, my interests moved towards software development.</p>
 <p>On <strong>6 December 2025</strong>, I released my first software project under this new direction: <strong>Command Calc</strong>, at 5:43 PM.</p>
@@ -110,25 +138,30 @@ footer a{color:var(--primary-blue);text-decoration:none;font-weight:600}
 <p>It was a significant moment. A name that had once appeared on a handmade fan was now associated with software development.</p>
 <p>There is something particularly meaningful about the setting in which this happened. The modern school building model from the January 2024 Aavirbhava project remained on my computer desk when Illektron Softwares manifested. The same desk that had been part of the earlier school-project journey was now the place where Illektron Softwares came into being.</p>
 <p>The journey had come full circle in an unexpected way.</p>
+
 <h2>Aavirbhava Varshikotsav</h2>
 <p>The word <em>Aavirbhava</em> represents manifestation or coming into existence. It is therefore fitting that 6 December is observed every year as <strong>Aavirbhava Varshikotsav</strong>, commemorating the manifestation of Illektron Softwares.</p>
 <p>The original school Aavirbhava event on 9 January 2024 was part of the circumstances that surrounded the beginning of this journey. However, <strong>6 December</strong> holds a distinct place in the history of the organisation: it marks the day Illektron took its identity forward into software development.</p>
 <p>Every year, <strong>6 December</strong> serves as a reminder of where the initiative began, how far it has travelled and the possibilities that still lie ahead.</p>
+
 <h2>More Than a Name</h2>
 <p>Illektron has changed considerably since its earliest days. Its identity has evolved from an electrical experiment into a software initiative, and its original logo has acquired a meaning that was not even consciously intended when it was first drawn.</p>
 <p>The journey was not perfectly planned. It involved failed experiments, unexpected problems, learning experiences and a decision to keep the original identity alive.</p>
 <p>Today, Illektron Softwares aims to develop practical software according to the requirements of its users, welcome suggestions and reviews, and continuously improve its products through regular updates and services.</p>
 <p>The original fan may not have worked as intended. The moon rover was never built. But the name that emerged from those early attempts continued to exist, eventually finding a direction of its own.</p>
+
 <div class="closing-quote">Illektron began as an idea to create something independently. Illektron Softwares is the continuation of that idea.<br><br>And this is only the beginning.</div>
 <a class="return-link" href="/about/">← Return to About Us</a>
 </article>
 </section>
 
 </main>
+
 <footer>
 <a href="/" aria-label="Illektron Softwares home"><img src="/illektron_3.png" alt="Illektron Softwares"></a>
 <p>© 2026 Illektron Softwares. All rights reserved.</p>
 <p><a href="mailto:illektronsoftwares@gmail.com">Contact</a></p>
 </footer>
+
 </body>
 </html>
