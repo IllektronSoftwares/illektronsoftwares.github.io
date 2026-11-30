@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FFFFFF">
+    <meta name="description" content="Learn about Illektron Softwares and the story of Aavirbhava.">
+    <title>About Us | Illektron Softwares</title>
+    <style>
+        :root {
+            --blue: #0099E5;
+            --blue-light: #38B7F2;
+            --text: #252B32;
+            --muted: #687782;
+            --pale: #F2FAFE;
+            --border: #E4EEF4;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: "Segoe UI", system-ui, sans-serif;
+            color: var(--text);
+            background: #FFFFFF;
+            line-height: 1.75;
+        }
+        a { color: inherit; }
+        a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+
+        header {
+            display: flex;
+            align-items: center;
+            padding: 15px 6%;
+            border-bottom: 1px solid var(--border);
+            background: #FFFFFF;
+        }
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--blue);
+            text-decoration: none;
+            font-size: 21px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .brand img { width: 42px; height: 42px; object-fit: contain; }
+
+        main { width: min(900px, 88%); margin: 0 auto; }
+        .intro {
+            padding: 85px 0 55px;
+            text-align: center;
+        }
+        .eyebrow {
+            color: var(--blue);
+            font-size: .82rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        h1 {
+            margin: 10px 0 24px;
+            font-size: clamp(2.3rem, 5vw, 3.3rem);
+            line-height: 1.2;
+            letter-spacing: -1px;
+        }
+        h1 span { color: var(--blue); }
+        .intro p {
+            max-width: 780px;
+            margin: 0 auto;
+            color: var(--muted);
+            font-size: 1.08rem;
+        }
+
+        .story-section { padding: 25px 0 75px; }
+        .story-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 30px 34px;
+            border: 1px solid #CDEAF9;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #F2FAFE, #FFFFFF);
+            box-shadow: 0 10px 30px rgba(20, 65, 90, .06);
+            text-decoration: none;
+            transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+        }
+        .story-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--blue-light);
+            box-shadow: 0 16px 35px rgba(0, 153, 229, .12);
+        }
+        .story-card h2 { color: var(--blue); font-size: 1.65rem; margin-bottom: 6px; }
+        .story-card p { color: var(--muted); }
+        .story-arrow { color: var(--blue); font-size: 2rem; flex: 0 0 auto; }
+
+        .contact {
+            padding: 45px 20px 70px;
+            margin-bottom: 65px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+        .contact h2 { font-size: 1.8rem; margin-bottom: 8px; }
+        .contact p { color: var(--muted); }
+        .contact a {
+            display: inline-block;
+            margin-top: 12px;
+            color: var(--blue);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .contact a:hover { text-decoration: underline; }
+
+        footer {
+            padding: 28px 15px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            text-align: center;
+            font-size: .9rem;
+        }
+
+        @media (max-width: 600px) {
+            header { padding: 14px 5%; }
+            .brand { font-size: 19px; gap: 9px; }
+            .brand img { width: 38px; height: 38px; }
+            .intro { padding: 65px 0 40px; }
+            .story-card { padding: 24px 21px; }
+            .story-card h2 { font-size: 1.35rem; }
+            .story-arrow { font-size: 1.6rem; }
+        }
+
+        .site-nav { display:flex; align-items:center; justify-content:flex-end; gap:28px; margin-left:auto; }
+        .site-nav a { color:var(--muted, #64748B); font-size:14px; font-weight:600; text-decoration:none; transition:color .2s ease; white-space:nowrap; }
+        .site-nav a:hover, .site-nav a[aria-current="page"] { color:var(--primary, var(--blue, #0099E5)); }
+        @media (max-width:700px) { header { flex-wrap:wrap; gap:12px; } .site-nav { gap:18px; } .site-nav a { font-size:13px; } }
+        @media (max-width:480px) { header { justify-content:center; } .site-nav { width:100%; justify-content:center; margin:0; gap:22px; } }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="/" class="brand" aria-label="Illektron Softwares">
+            <img src="/illektron_3.png" alt="">
+            <span>ILLEKTRON SOFTWARES</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="/">Home</a>
+            <a href="/#products">Products</a>
+            <a href="/about/" aria-current="page">About Us</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="intro">
+            <div class="eyebrow">Who We Are</div>
+            <h1>About <span>Us.</span></h1>
+            <p>
+                At Illektron Softwares, we create software according to the
+                requirements of users of all age groups. We strive to provide
+                regular updates and services, and we welcome and respect the
+                suggestions and reviews shared by our user community. We
+                continually work to improve our software in response to the
+                needs of our users.
+            </p>
+        </section>
+
+        <section class="story-section" aria-label="Founder's story">
+            <a class="story-card" href="/about/story/">
+                <div>
+                    <h2>The Story of Aavirbhava</h2>
+                    <p>Discover the journey behind the manifestation of Illektron Softwares.</p>
+                    <p><strong>Read the story →</strong></p>
+                </div>
+                <span class="story-arrow" aria-hidden="true">→</span>
+            </a>
+        </section>
+
+        <section class="contact">
+            <h2>Contact</h2>
+            <p>For enquiries, feedback and suggestions, reach us at:</p>
+            <a href="mailto:illektronsoftwares@gmail.com">illektronsoftwares@gmail.com</a>
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2026 Illektron Softwares. All rights reserved.
+    </footer>
+</body>
+</html>
