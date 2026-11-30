@@ -7,6 +7,7 @@
 <meta name="description" content="Granthalay is a browser experience by Illektron Softwares. Coming soon.">
 <title>Granthalay | Illektron Softwares</title>
 <link rel="icon" href="/illektron_3.png">
+
 <style>
 :root{--primary-blue:#0099E5;--secondary-blue:#38B7F2;--text-dark:#252B32;--text-grey:#687782;--white:#FFFFFF;--light-blue:#F2FAFE;--border:#E4EEF4;--gradient:linear-gradient(135deg,var(--primary-blue),var(--secondary-blue))}
 *{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",system-ui,sans-serif}
@@ -17,11 +18,12 @@ a:focus-visible{outline:3px solid var(--primary-blue);outline-offset:4px}
 .container{width:88%;max-width:1100px;margin:0 auto}
 
 /* Header */
+
 header{display:flex;justify-content:space-between;align-items:center;padding:15px 6%;background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none}
-.logo img{width:42px;height:42px;object-fit:contain;transition:transform .3s ease}
+.logo img{width:50px;height:50px;object-fit:contain;transition:transform .3s ease}
 .logo img:hover{transform:scale(1.04)}
-.brand-name{color:var(--text-dark);font-size:21px;font-weight:700;letter-spacing:0}
+.brand-name{color:var(--text-dark);font-size:21px;font-weight:700;letter-spacing:0;white-space:nowrap}
 nav{display:flex;align-items:center;gap:30px}
 nav a{text-decoration:none;color:var(--text-dark);font-weight:600;font-size:.95rem;transition:color .2s ease;position:relative;white-space:nowrap}
 nav a::after{content:"";position:absolute;width:0;height:2px;bottom:-6px;left:0;background:var(--primary-blue);transition:width .25s ease}
@@ -85,13 +87,15 @@ nav a{font-size:.85rem}
 }
 </style>
 </head>
+
 <body>
 
 <header>
-<a href="/" class="logo">
-<img src="/illektron_3.png" alt="Illektron Logo">
+<a href="/" class="logo" aria-label="Illektron Softwares home">
+<img src="/illektron_3.png" alt="">
 <span class="brand-name">ILLEKTRON SOFTWARES</span>
 </a>
+
 <nav aria-label="Main navigation">
 <a href="/">Home</a>
 <a href="/#products">Products</a>
