@@ -71,9 +71,11 @@
             display: flex;
             align-items: center;
             gap: 12px;
+            font-family: "Segoe UI", system-ui, sans-serif;
             font-size: 21px;
             font-weight: 700;
             color: var(--primary);
+            white-space: nowrap;
         }
 
         .brand img {
@@ -82,23 +84,10 @@
             object-fit: contain;
         }
 
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 28px;
-        }
-
-        .nav-links a {
-            font-size: 14px;
-            font-weight: 600;
-            color: var(--muted);
-            transition: color 0.2s;
-        }
-
-        .nav-links a:hover,
-        .nav-links .active {
-            color: var(--primary);
-        }
+        .brand span { font: inherit; letter-spacing: 0; }
+        .nav-links { display:flex; align-items:center; gap:28px; }
+        .nav-links a { font-size:14px; font-weight:600; color:var(--muted); transition:color .2s; }
+        .nav-links a:hover, .nav-links .active { color:var(--primary); }
 
         /* Hero */
 
@@ -359,32 +348,16 @@
         }
 
         /* Responsive */
-
         @media (max-width: 750px) {
+            .nav-links { gap:14px; }
+            .nav-links a { font-size:12px; }
             .features-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
-
-            .nav-links {
-                gap: 14px;
-            }
-
-            .nav-links a {
-                font-size: 12px;
-            }
         }
-
         @media (max-width: 550px) {
-            nav {
-                padding: 13px 0;
-                flex-direction: column;
-            }
-
-            .nav-links {
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-
+            nav { flex-wrap:wrap; justify-content:center; padding:13px 0; }
+            .nav-links { width:100%; justify-content:center; flex-wrap:wrap; }
             .hero {
                 padding: 65px 0;
             }
@@ -416,16 +389,14 @@
     <header>
         <div class="container">
             <nav>
-                <a href="/" class="brand">
-                    <img src="/illektron_3.png" alt="Illektron Logo">
-                    <span>Illektron</span>
+                <a href="/" class="brand" aria-label="Illektron Softwares">
+                    <img src="/illektron_3.png" alt="">
+                    <span>ILLEKTRON SOFTWARES</span>
                 </a>
-
-                <div class="nav-links">
+                <div class="nav-links" aria-label="Main navigation">
                     <a href="/">Home</a>
-                    <a href="/granthalay/">Granthalay</a>
-                    <a href="/command-calc/" class="active">Command Calc</a>
-                    <a href="https://github.com/IllektronSoftwares" target="_blank" rel="noopener">GitHub</a>
+                    <a href="/#products">Products</a>
+                    <a href="/about/">About Us</a>
                 </div>
             </nav>
         </div>
