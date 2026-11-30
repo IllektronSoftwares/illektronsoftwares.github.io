@@ -3,28 +3,478 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FFFFFF">
+    <meta name="description" content="Granthalay is a browser experience by Illektron Softwares. Coming soon.">
     <title>Granthalay | Illektron Softwares</title>
+    <link rel="icon" href="/Granthalay.ico">
     <style>
-        :root { --primary-blue: #0099E5; --text-dark: #333333; }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-        body { background-color: #FFFFFF; color: var(--text-dark); text-align: center; }
-        header { display: flex; padding: 20px 5%; border-bottom: 1px solid #eee; }
-        .logo img { height: 40px; }
-        nav { margin-left: auto; }
-        nav a { margin-left: 20px; text-decoration: none; color: var(--text-dark); font-weight: 500; }
-        .content { padding: 150px 20px; }
-        h1 { color: var(--primary-blue); font-size: 3rem; margin-bottom: 10px; }
-        p { font-size: 1.2rem; color: #666; }
+        :root {
+            --primary: #0099E5;
+            --secondary: #38B7F2;
+            --text: #172B3A;
+            --muted: #64748B;
+            --background: #FFFFFF;
+            --light: #F2FAFF;
+            --border: #DCEFFA;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        /* Navigation */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            min-height: 76px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: "Segoe UI", system-ui, sans-serif;
+            font-size: 21px;
+            font-weight: 700;
+            color: var(--primary);
+            white-space: nowrap;
+        }
+
+        .brand img {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+        }
+
+        .brand span { font: inherit; letter-spacing: 0; }
+        .nav-links { display:flex; align-items:center; gap:28px; }
+        .nav-links a { font-size:14px; font-weight:600; color:var(--muted); transition:color .2s; }
+        .nav-links a:hover, .nav-links .active { color:var(--primary); }
+
+        /* Hero */
+
+        .hero {
+            padding: 85px 0 75px;
+            background: linear-gradient(135deg, #FFFFFF 35%, #EFF9FF 100%);
+        }
+
+        .hero-content {
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .product-icon {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            margin-bottom: 22px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            padding: 7px 16px;
+            border-radius: 30px;
+            background: #E7F6FF;
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-size: clamp(40px, 6vw, 62px);
+            line-height: 1.15;
+            margin-bottom: 18px;
+            letter-spacing: -1.5px;
+        }
+
+        h1 span {
+            color: var(--primary);
+        }
+
+        .hero-description {
+            max-width: 650px;
+            margin: auto;
+            color: var(--muted);
+            font-size: 17px;
+        }
+
+        /* Buttons */
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 30px;
+        }
+
+        .button {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 13px 25px;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: 700;
+            transition: 0.25s ease;
+        }
+
+        .button-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 153, 229, 0.18);
+        }
+
+        .button-primary:hover {
+            background: #0086CB;
+            transform: translateY(-2px);
+        }
+
+        .button-outline {
+            border: 1.5px solid var(--primary);
+            color: var(--primary);
+            background: white;
+        }
+
+        .button-outline:hover {
+            background: var(--light);
+            transform: translateY(-2px);
+        }
+
+        /* Product specifications */
+
+        .product-specs {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            max-width: 650px;
+            margin: 35px auto 0;
+            text-align: left;
+        }
+
+        .spec-item {
+            padding: 17px 19px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            transition: 0.25s ease;
+        }
+
+        .spec-item:hover {
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(0, 153, 229, 0.07);
+        }
+
+        .spec-item span {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .spec-item strong {
+            color: var(--primary);
+            font-size: 15px;
+        }
+
+        /* General sections */
+
+        section {
+            padding: 75px 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(28px, 4vw, 38px);
+            margin-bottom: 12px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            max-width: 650px;
+            margin: auto;
+        }
+
+        /* About */
+
+        .about-section {
+            background: white;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            color: var(--muted);
+            font-size: 16px;
+            margin-top: 15px;
+        }
+
+        /* Features */
+
+        .features-section {
+            background: var(--light);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .feature-card {
+            padding: 28px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            transition: 0.25s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 153, 229, 0.08);
+        }
+
+        .feature-card h3 {
+            color: var(--primary);
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* Open Source */
+
+        .opensource-section {
+            text-align: center;
+        }
+
+        .opensource-box {
+            max-width: 800px;
+            margin: auto;
+            padding: 45px 30px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #EAF7FF, #F7FCFF);
+            border: 1px solid var(--border);
+        }
+
+        .opensource-box h2 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .opensource-box p {
+            color: var(--muted);
+            margin-bottom: 24px;
+        }
+
+        /* Footer */
+
+        footer {
+            padding: 28px 0;
+            border-top: 1px solid var(--border);
+            background: white;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .footer-content p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .footer-content a {
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 750px) {
+            .nav-links { gap:14px; }
+            .nav-links a { font-size:12px; }
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 550px) {
+            nav { flex-wrap:wrap; justify-content:center; padding:13px 0; }
+            .nav-links { width:100%; justify-content:center; flex-wrap:wrap; }
+            .hero {
+                padding: 65px 0;
+            }
+
+            .product-specs {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 55px 0;
+            }
+
+            .footer-content {
+                justify-content: center;
+                text-align: center;
+            }
+        }
+    
+        .status-pill { display:inline-flex; align-items:center; gap:9px; padding:13px 22px; border-radius:10px; background:#E7F6FF; border:1px solid #CDEAF9; color:var(--primary); font-weight:800; letter-spacing:.4px; }
+        .status-dot { width:9px; height:9px; border-radius:50%; background:var(--primary); display:inline-block; }
+        .coming-box { max-width:800px; margin:auto; padding:45px 30px; border-radius:18px; background:linear-gradient(135deg,#EAF7FF,#F7FCFF); border:1px solid var(--border); text-align:center; }
+        .coming-box h2 { font-size:30px; margin-bottom:12px; }
+        .coming-box p { color:var(--muted); max-width:620px; margin:auto; }
+        @media (max-width:750px) { .nav-links { gap:14px; } .nav-links a { font-size:12px; } }
+        @media (max-width:550px) { nav { flex-wrap:wrap; justify-content:center; padding:13px 0; } .nav-links { width:100%; justify-content:center; flex-wrap:wrap; } }
     </style>
 </head>
 <body>
     <header>
-        <a href="/" class="logo"><img src="/illektron_3.png" alt="Illektron Softwares"></a>
-        <nav><a href="/">Back to Home</a></nav>
+        <div class="container">
+            <nav>
+                <a href="/" class="brand" aria-label="Illektron Softwares">
+                    <img src="/illektron_3.png" alt="">
+                    <span>ILLEKTRON SOFTWARES</span>
+                </a>
+                <div class="nav-links" aria-label="Main navigation">
+                    <a href="/">Home</a>
+                    <a href="/#products">Products</a>
+                    <a href="/about/">About Us</a>
+                </div>
+            </nav>
+        </div>
     </header>
-    <div class="content">
-        <h1>Granthalay</h1>
-        <p>Coming soon.</p>
-    </div>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <img src="/Granthalay.ico" alt="Granthalay application icon" class="product-icon">
+                    <div class="eyebrow">A Thoughtful Browsing Experience</div>
+                    <h1>Grantha<span>lay.</span></h1>
+                    <p class="hero-description">
+                        A browser experience by Illektron Softwares, designed around a
+                        simple idea: make the web feel like a library, where every page
+                        is a chapter and every browsing session has a place.
+                    </p>
+                    <div class="hero-buttons">
+                        <span class="status-pill"><span class="status-dot"></span> Coming Soon</span>
+                    </div>
+                    <div class="product-specs">
+                        <div class="spec-item"><span>Product</span><strong>Web Browser</strong></div>
+                        <div class="spec-item"><span>Developer</span><strong>Illektron Softwares</strong></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="about-section">
+            <div class="container">
+                <div class="about-content">
+                    <div class="section-heading">
+                        <h2>About Granthalay</h2>
+                    </div>
+                    <p>
+                        Granthalay takes its name from the Sanskrit word associated
+                        with a library. Its design language follows that idea:
+                        Adhyayas represent browsing chapters, while the browser
+                        brings familiar web navigation into a clean, focused space.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="features-section">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Designed with Purpose</h2>
+                    <p>A closer look at the ideas shaping the Granthalay experience.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card"><h3>Adhyayas</h3><p>Organise browsing as chapters, keeping your active pages accessible.</p></div>
+                    <div class="feature-card"><h3>Drishti</h3><p>A visual lens concept for working with text and codes found in images.</p></div>
+                    <div class="feature-card"><h3>Mayanta</h3><p>A considered approach to reducing unwanted advertising and tracking.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="opensource-section">
+            <div class="container">
+                <div class="coming-box">
+                    <h2>Granthalay is Coming Soon</h2>
+                    <p>
+                        The Android release is not available yet. Updates about its
+                        availability will be shared here. Thank you for your interest.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <p>© 2026 Illektron Softwares. All rights reserved.</p>
+            <a href="mailto:illektronsoftwares@gmail.com">Contact</a>
+        </div>
+    </footer>
 </body>
 </html>
