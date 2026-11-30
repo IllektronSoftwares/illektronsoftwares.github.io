@@ -50,7 +50,7 @@
             outline-offset: 4px;
         }
 
-        /* NAVIGATION */
+        /* NAVIGATION — HOMEPAGE STANDARD */
 
         header {
             display: flex;
@@ -65,7 +65,7 @@
         }
 
         .logo {
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 12px;
             text-decoration: none;
@@ -74,6 +74,7 @@
         .logo img {
             width: 50px;
             height: 50px;
+            max-width: 50px;
             object-fit: contain;
             transition: transform 0.3s ease;
         }
@@ -84,6 +85,7 @@
 
         .brand-name {
             color: var(--text-dark);
+            font-family: "Segoe UI", system-ui, sans-serif;
             font-size: 21px;
             font-weight: 700;
             letter-spacing: 0;
@@ -404,7 +406,7 @@
             font-size: 0.9rem;
         }
 
-        /* MOBILE */
+        /* MOBILE — HOMEPAGE STANDARD */
 
         @media (max-width: 600px) {
             header {
