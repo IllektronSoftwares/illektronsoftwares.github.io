@@ -4,91 +4,301 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#FFFFFF">
-<meta name="description" content="Granthalay is a browser experience by Illektron Softwares. Coming soon.">
+<meta name="description" content="Discover Granthalay by Illektron Softwares — a web browser combining essential browsing features, visual recognition, ad blocking and optional Android device management.">
 <title>Granthalay | Illektron Softwares</title>
-<link rel="icon" href="/illektron_3.png">
+<link rel="icon" type="image/png" href="/illektron_3.png">
 
 <style>
-:root{--primary-blue:#0099E5;--secondary-blue:#38B7F2;--text-dark:#252B32;--text-grey:#687782;--white:#FFFFFF;--light-blue:#F2FAFE;--border:#E4EEF4;--gradient:linear-gradient(135deg,var(--primary-blue),var(--secondary-blue))}
-*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",system-ui,sans-serif}
+:root{
+    --primary-blue:#0099E5;
+    --secondary-blue:#38B7F2;
+    --text-dark:#252B32;
+    --text-grey:#687782;
+    --white:#FFFFFF;
+    --light-blue:#F2FAFE;
+    --border:#E4EEF4;
+    --gradient:linear-gradient(135deg,var(--primary-blue),var(--secondary-blue))
+}
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",system-ui,sans-serif
+}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{background:var(--white);color:var(--text-dark);line-height:1.75}
 a{color:inherit}
 a:focus-visible{outline:3px solid var(--primary-blue);outline-offset:4px}
 .container{width:88%;max-width:1100px;margin:0 auto}
 
-/* Header — matched to latest Command Calc */
+/* HEADER */
 
-header{display:flex;justify-content:space-between;align-items:center;padding:15px 6%;background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
-.logo{display:inline-flex;align-items:center;gap:12px;text-decoration:none}
-.logo img{width:50px;height:50px;max-width:50px;object-fit:contain;transition:transform .3s ease}
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 6%;
+    background:var(--white);
+    border-bottom:1px solid var(--border);
+    position:sticky;
+    top:0;
+    z-index:100
+}
+.logo{
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    text-decoration:none
+}
+.logo img{
+    width:50px;
+    height:50px;
+    max-width:50px;
+    object-fit:contain;
+    transition:transform .3s ease
+}
 .logo img:hover{transform:scale(1.04)}
-.brand-name{color:var(--text-dark);font-family:"Segoe UI",system-ui,sans-serif;font-size:21px;font-weight:700;letter-spacing:0;white-space:nowrap}
+.brand-name{
+    color:var(--text-dark);
+    font-size:21px;
+    font-weight:700;
+    letter-spacing:0;
+    white-space:nowrap
+}
 nav{display:flex;align-items:center;gap:30px}
-nav a{text-decoration:none;color:var(--text-dark);font-weight:600;font-size:.95rem;transition:color .2s ease;position:relative;white-space:nowrap}
-nav a::after{content:"";position:absolute;width:0;height:2px;bottom:-6px;left:0;background:var(--primary-blue);transition:width .25s ease}
+nav a{
+    text-decoration:none;
+    color:var(--text-dark);
+    font-weight:600;
+    font-size:.95rem;
+    transition:color .2s ease;
+    position:relative;
+    white-space:nowrap
+}
+nav a::after{
+    content:"";
+    position:absolute;
+    width:0;
+    height:2px;
+    bottom:-6px;
+    left:0;
+    background:var(--primary-blue);
+    transition:width .25s ease
+}
 nav a:hover,nav a[aria-current=page]{color:var(--primary-blue)}
 nav a:hover::after,nav a[aria-current=page]::after{width:100%}
 
-.page-hero{text-align:center;padding:90px 25px 75px;background:radial-gradient(circle at top,#EAF8FF 0%,#FFFFFF 65%);border-bottom:1px solid var(--border)}
-.eyebrow{display:inline-block;color:var(--primary-blue);font-size:.85rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px}
-h1{font-size:clamp(2.5rem,6vw,4rem);line-height:1.15;letter-spacing:-1.8px;margin-bottom:22px}
-h1 span{background:var(--gradient);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.page-hero p{max-width:740px;margin:0 auto;color:var(--text-grey);font-size:1.1rem}
-.content-section{padding:75px 6%}
-.section-title{text-align:center;font-size:clamp(2rem,4vw,2.6rem);letter-spacing:-1px;margin-bottom:18px}
-.section-description{max-width:720px;margin:0 auto 40px;text-align:center;color:var(--text-grey)}
-.info-card{max-width:850px;margin:0 auto;padding:38px;background:var(--white);border:1px solid var(--border);border-radius:14px;box-shadow:0 8px 28px rgba(20,65,90,.05)}
-.info-card p{color:var(--text-grey);margin:0 0 18px}
-.info-card p:last-child{margin-bottom:0}
-.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:22px;max-width:1000px;margin:0 auto}
-.feature-card{padding:30px;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:0 8px 28px rgba(20,65,90,.05);transition:transform .25s ease,box-shadow .25s ease}
-.feature-card:hover{transform:translateY(-5px);box-shadow:0 15px 35px rgba(0,153,229,.1)}
-.feature-card h3{color:var(--primary-blue);font-size:1.35rem;margin-bottom:10px}
-.feature-card p{color:var(--text-grey);font-size:.97rem}
-.pale-section{background:var(--light-blue);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.status-pill{display:inline-flex;align-items:center;gap:10px;padding:12px 24px;border-radius:30px;background:#EAF8FF;border:1px solid #CDEAF9;color:var(--primary-blue);font-weight:800}
-.status-dot{width:9px;height:9px;border-radius:50%;background:var(--primary-blue)}
-.story-card{display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:850px;margin:0 auto;padding:32px 36px;border:1px solid #CDEAF9;border-radius:12px;background:linear-gradient(135deg,#F2FAFE,#FFFFFF);box-shadow:0 8px 28px rgba(20,65,90,.05);text-decoration:none;transition:transform .25s ease,box-shadow .25s ease}
-.story-card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(0,153,229,.12)}
-.story-card h2{color:var(--primary-blue);font-size:1.6rem;margin-bottom:8px}
-.story-card p{color:var(--text-grey)}
-.story-arrow{font-size:2rem;color:var(--primary-blue)}
-.contact{text-align:center;padding:65px 20px}
-.contact p{color:var(--text-grey)}
-.contact a{display:inline-block;margin-top:12px;color:var(--primary-blue);font-weight:700;text-decoration:none}
-.contact a:hover{text-decoration:underline}
-footer{text-align:center;padding:45px 20px;border-top:1px solid var(--border);color:var(--text-grey)}
-footer img{height:38px;max-width:180px;object-fit:contain;margin-bottom:15px;opacity:.75}
-footer p{font-size:.9rem}
-footer a{color:var(--primary-blue);text-decoration:none;font-weight:600}
-.article{max-width:820px;margin:0 auto;padding:65px 0 55px}
-.article .subtitle{color:var(--text-grey);font-size:1.1rem;margin-bottom:35px}
-.article h2{color:var(--primary-blue);font-size:1.55rem;margin:38px 0 12px}
-.article p{color:var(--text-grey);margin:0 0 17px}
-.article strong{color:var(--text-dark)}
-.closing-quote{margin:35px 0;padding:25px 28px;border-left:4px solid var(--primary-blue);background:var(--light-blue);border-radius:0 12px 12px 0;color:var(--text-dark);font-weight:700}
-.return-link{display:inline-block;margin:12px 0 20px;color:var(--primary-blue);text-decoration:none;font-weight:700}
-.return-link:hover{text-decoration:underline}
+/* HERO */
 
-@media(max-width:600px){
-header{padding:14px 5%;flex-wrap:wrap;gap:15px}
-.brand-name{font-size:21px}
-nav{gap:18px}
-nav a{font-size:.85rem}
-.page-hero{padding:70px 20px 60px}
-.content-section{padding:55px 5%}
-.info-card{padding:25px 22px}
-.story-card{padding:24px 21px}
-.story-card h2{font-size:1.35rem}
-.story-arrow{font-size:1.6rem}
-.article{padding:45px 0 35px}
-.article h2{font-size:1.35rem}
+.page-hero{
+    text-align:center;
+    padding:90px 25px 75px;
+    background:radial-gradient(circle at top,#EAF8FF 0%,#FFFFFF 65%);
+    border-bottom:1px solid var(--border)
+}
+.eyebrow{
+    display:inline-block;
+    color:var(--primary-blue);
+    font-size:.85rem;
+    font-weight:700;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-bottom:18px
+}
+h1{
+    font-size:clamp(2.5rem,6vw,4rem);
+    line-height:1.15;
+    letter-spacing:-1.8px;
+    margin-bottom:22px
+}
+h1 span{
+    background:var(--gradient);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent
+}
+.page-hero p{
+    max-width:760px;
+    margin:0 auto;
+    color:var(--text-grey);
+    font-size:1.1rem
 }
 
+/* GENERAL SECTIONS */
+
+.content-section{padding:75px 6%}
+.section-title{
+    text-align:center;
+    font-size:clamp(2rem,4vw,2.6rem);
+    letter-spacing:-1px;
+    margin-bottom:18px
+}
+.section-description{
+    max-width:760px;
+    margin:0 auto 40px;
+    text-align:center;
+    color:var(--text-grey)
+}
+.info-card{
+    max-width:900px;
+    margin:0 auto;
+    padding:38px;
+    background:var(--white);
+    border:1px solid var(--border);
+    border-radius:14px;
+    box-shadow:0 8px 28px rgba(20,65,90,.05)
+}
+.info-card p{color:var(--text-grey);margin:0 0 18px}
+.info-card p:last-child{margin-bottom:0}
+
+/* FEATURE CARDS */
+
+.feature-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));
+    gap:22px;
+    max-width:1050px;
+    margin:0 auto
+}
+.feature-card{
+    padding:30px;
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:12px;
+    box-shadow:0 8px 28px rgba(20,65,90,.05);
+    transition:transform .25s ease,box-shadow .25s ease
+}
+.feature-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 15px 35px rgba(0,153,229,.1)
+}
+.feature-card h3{
+    color:var(--primary-blue);
+    font-size:1.3rem;
+    margin-bottom:10px
+}
+.feature-card p{color:var(--text-grey);font-size:.97rem}
+
+/* PALE SECTION */
+
+.pale-section{
+    background:var(--light-blue);
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border)
+}
+
+/* FEATURE DETAILS */
+
+.detail-list{
+    max-width:900px;
+    margin:0 auto;
+    display:grid;
+    gap:20px
+}
+.detail-card{
+    padding:28px 32px;
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:12px;
+    box-shadow:0 6px 22px rgba(20,65,90,.04)
+}
+.detail-card h3{
+    color:var(--primary-blue);
+    font-size:1.25rem;
+    margin-bottom:10px
+}
+.detail-card p{color:var(--text-grey)}
+.detail-card p+p{margin-top:12px}
+
+/* TERMINOLOGY */
+
+.term-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));
+    gap:22px;
+    max-width:850px;
+    margin:0 auto
+}
+.term-card{
+    text-align:center;
+    padding:30px;
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:12px
+}
+.term-card h3{
+    color:var(--primary-blue);
+    font-size:1.5rem;
+    margin-bottom:8px
+}
+.term-card p{color:var(--text-grey)}
+
+/* COMING SOON */
+
+.status-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:12px 24px;
+    border-radius:30px;
+    background:#EAF8FF;
+    border:1px solid #CDEAF9;
+    color:var(--primary-blue);
+    font-weight:800
+}
+.status-dot{
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:var(--primary-blue)
+}
+
+/* CLOSING */
+
+.contact{text-align:center;padding:65px 20px}
+.contact p{color:var(--text-grey)}
+.contact a{
+    display:inline-block;
+    margin-top:12px;
+    color:var(--primary-blue);
+    font-weight:700;
+    text-decoration:none
+}
+.contact a:hover{text-decoration:underline}
+
+footer{
+    text-align:center;
+    padding:45px 20px;
+    border-top:1px solid var(--border);
+    color:var(--text-grey)
+}
+footer img{
+    height:38px;
+    max-width:180px;
+    object-fit:contain;
+    margin-bottom:15px;
+    opacity:.75
+}
+footer p{font-size:.9rem}
+footer a{
+    color:var(--primary-blue);
+    text-decoration:none;
+    font-weight:600
+}
+
+@media(max-width:600px){
+    header{padding:14px 5%;flex-wrap:wrap;gap:15px}
+    .brand-name{font-size:21px}
+    nav{gap:18px}
+    nav a{font-size:.85rem}
+    .page-hero{padding:70px 20px 60px}
+    .content-section{padding:55px 5%}
+    .info-card{padding:25px 22px}
+    .detail-card{padding:24px 22px}
+}
 @media(max-width:380px){
-header{justify-content:center}
-nav{width:100%;justify-content:center;gap:20px}
+    header{justify-content:center}
+    nav{width:100%;justify-content:center;gap:20px}
 }
 </style>
 </head>
@@ -96,60 +306,335 @@ nav{width:100%;justify-content:center;gap:20px}
 <body>
 
 <header>
-<a href="/" class="logo" aria-label="Illektron Softwares home">
-<img src="/illektron_3.png" alt="">
-<span class="brand-name">ILLEKTRON SOFTWARES</span>
-</a>
+    <a href="/" class="logo" aria-label="Illektron Softwares home">
+        <img src="/illektron_3.png" alt="">
+        <span class="brand-name">ILLEKTRON SOFTWARES</span>
+    </a>
 
-<nav aria-label="Main navigation">
-<a href="/">Home</a>
-<a href="/#products">Products</a>
-<a href="/about/">About Us</a>
-</nav>
+    <nav aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/#products">Products</a>
+        <a href="/about/">About Us</a>
+    </nav>
 </header>
 
 <main>
 
+<!-- HERO -->
+
 <section class="page-hero">
-<img src="/Granthalay.ico" alt="Granthalay application icon" style="width:88px;height:88px;object-fit:contain;margin-bottom:20px">
-<div class="eyebrow">A Thoughtful Browsing Experience</div>
-<h1>Grantha<span>lay.</span></h1>
-<p>A browser experience by Illektron Softwares, designed around a simple idea: make the web feel like a library, where every page is a chapter and every browsing session has a place.</p>
-<div style="margin-top:30px"><span class="status-pill"><span class="status-dot"></span>Coming Soon</span></div>
+    <img src="/Granthalay.ico"
+         alt="Granthalay application icon"
+         style="width:88px;height:88px;object-fit:contain;margin-bottom:20px">
+
+    <div class="eyebrow">A Thoughtful Browsing Experience</div>
+
+    <h1>Grantha<span>lay.</span></h1>
+
+    <p>
+        A web browser developed by Illektron Softwares, combining
+        essential browsing features with visual recognition,
+        advertising protection and optional Android device-management
+        capabilities.
+    </p>
+
+    <div style="margin-top:30px">
+        <span class="status-pill">
+            <span class="status-dot"></span>
+            Coming Soon
+        </span>
+    </div>
 </section>
 
+<!-- ABOUT -->
+
 <section class="content-section">
-<h2 class="section-title">About Granthalay</h2>
-<p class="section-description">A browsing experience inspired by the idea of a digital library.</p>
-<div class="info-card">
-<p>Granthalay takes its name from the Sanskrit word associated with a library. Its design language follows that idea: Adhyayas represent browsing chapters, while the browser brings familiar web navigation into a clean, focused space.</p>
-<p>It is being developed with an emphasis on a simple, purposeful browsing experience.</p>
-</div>
+    <h2 class="section-title">About Granthalay</h2>
+
+    <p class="section-description">
+        More than a browsing experience — a combination of familiar
+        web navigation and additional tools.
+    </p>
+
+    <div class="info-card">
+        <p>
+            Granthalay is a web browser developed by Illektron Softwares.
+            It combines essential browsing features with a simple
+            interface and optional advanced device-management capabilities.
+        </p>
+
+        <p>
+            Its design follows a library-inspired terminology.
+            Websites are represented as Granths, while browser tabs
+            are represented as Adhyayas.
+        </p>
+
+        <p>
+            Granthalay also brings together tools such as Mayanta,
+            Drishti and Race of Life, alongside optional device
+            management through Chakravarthy.
+        </p>
+    </div>
 </section>
+
+<!-- BROWSING PHILOSOPHY -->
 
 <section class="content-section pale-section">
-<h2 class="section-title">Designed with Purpose</h2>
-<p class="section-description">A closer look at the ideas shaping the Granthalay experience.</p>
-<div class="feature-grid">
-<div class="feature-card"><h3>Adhyayas</h3><p>Organise browsing as chapters, keeping active pages accessible.</p></div>
-<div class="feature-card"><h3>Drishti</h3><p>A visual lens concept for working with text and codes found in images.</p></div>
-<div class="feature-card"><h3>Mayanta</h3><p>A considered approach to reducing unwanted advertising and tracking.</p></div>
-</div>
+    <h2 class="section-title">A Different Browsing Philosophy</h2>
+
+    <p class="section-description">
+        Granthalay follows a consistent browsing experience
+        with deliberate choices about history, privacy and downloads.
+    </p>
+
+    <div class="detail-list">
+
+        <div class="detail-card">
+            <h3>Browsing History</h3>
+            <p>
+                Granthalay does not provide an option to delete
+                browsing history. It follows a consistent record
+                of browsing activity rather than providing an
+                option to erase it.
+            </p>
+        </div>
+
+        <div class="detail-card">
+            <h3>Private Browsing</h3>
+            <p>
+                Granthalay does not offer a private browsing mode.
+                Private browsing does not make users completely
+                anonymous online, and it can create a misleading
+                impression of complete privacy.
+            </p>
+            <p>
+                Granthalay therefore follows a consistent browsing
+                experience instead.
+            </p>
+        </div>
+
+        <div class="detail-card">
+            <h3>Downloads</h3>
+            <p>
+                Granthalay uses Android's existing download system
+                instead of maintaining a separate download manager.
+            </p>
+            <p>
+                The Downloads option opens the device's Downloads
+                folder, while Android handles download progress
+                notifications.
+            </p>
+        </div>
+
+    </div>
 </section>
 
+<!-- BUILT-IN FEATURES -->
+
 <section class="content-section">
-<div class="info-card" style="text-align:center">
-<h2 style="font-size:2rem;margin-bottom:12px">Granthalay is Coming Soon</h2>
-<p>The Android release is not available yet. Updates about its availability will be shared here. Thank you for your interest.</p>
-</div>
+    <h2 class="section-title">Built-in Features</h2>
+
+    <p class="section-description">
+        A closer look at the tools integrated into Granthalay.
+    </p>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <h3>Adhyayas</h3>
+            <p>
+                Adhyayas represent browser tabs. They organise
+                browsing into chapters, keeping active pages
+                accessible.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Mayanta</h3>
+            <p>
+                Mayanta means "end of illusion". It is Granthalay's
+                built-in ad-blocking system, combining built-in
+                blocking rules with downloaded filter lists to
+                block advertisements and certain tracking requests.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Drishti</h3>
+            <p>
+                Drishti means vision or sight. It recognises text,
+                QR codes and barcodes using the camera or images
+                selected from the gallery.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Screen Drishti</h3>
+            <p>
+                Provides quick access to visual recognition through
+                an Android Quick Settings tile, allowing users to
+                capture and process on-screen content.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Race of Life</h3>
+            <p>
+                An optional 2D offline endless-runner game that
+                lets users continue their journey even when an
+                internet connection is unavailable.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- SANSKRIT TERMINOLOGY -->
+
+<section class="content-section pale-section">
+    <h2 class="section-title">The Language of Granthalay</h2>
+
+    <p class="section-description">
+        Granthalay uses Sanskrit terminology to represent
+        familiar elements of the browsing experience.
+    </p>
+
+    <div class="term-grid">
+
+        <div class="term-card">
+            <h3>Granth</h3>
+            <p>
+                Means a book or written work.
+                In Granthalay, it represents a website.
+            </p>
+        </div>
+
+        <div class="term-card">
+            <h3>Adhyaya</h3>
+            <p>
+                Means a chapter.
+                In Granthalay, it represents a browser tab.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CHAKRAVARTHY -->
+
+<section class="content-section">
+    <h2 class="section-title">Chakravarthy</h2>
+
+    <p class="section-description">
+        Optional device-management capabilities for users
+        who deliberately choose a more controlled device environment.
+    </p>
+
+    <div class="info-card">
+        <p>
+            Chakravarthy is Granthalay's optional Device Owner feature.
+            It uses Android's DevicePolicyManager framework to manage
+            selected device settings, such as Private DNS, VPN and
+            supported restrictions.
+        </p>
+
+        <p>
+            Activation requires an eligible device provisioning
+            state and ADB access.
+        </p>
+
+        <p>
+            Removing Device Owner management generally requires
+            a factory reset.
+        </p>
+    </div>
+</section>
+
+<!-- CHHATRAPATI -->
+
+<section class="content-section pale-section">
+    <h2 class="section-title">Chhatrapati</h2>
+
+    <p class="section-description">
+        A designated custodian for device identification.
+    </p>
+
+    <div class="info-card">
+        <p>
+            Chhatrapati represents the designated custodian of a device.
+        </p>
+
+        <p>
+            Granthalay allows the device owner to configure
+            identification information that can help someone
+            contact the responsible person if the device is lost.
+        </p>
+    </div>
+</section>
+
+<!-- ADVANCED DEVICE MANAGEMENT -->
+
+<section class="content-section">
+    <h2 class="section-title">Advanced Device Management</h2>
+
+    <p class="section-description">
+        Granthalay combines web browsing with optional
+        Android device-management capabilities.
+    </p>
+
+    <div class="info-card">
+        <p>
+            We believe software can offer more than its basic purpose.
+        </p>
+
+        <p>
+            Granthalay provides optional Android device-management
+            capabilities for users who deliberately choose a more
+            controlled device environment.
+        </p>
+
+        <p>
+            These capabilities require explicit device provisioning
+            and are not necessary for ordinary browsing.
+        </p>
+    </div>
+</section>
+
+<!-- COMING SOON -->
+
+<section class="content-section">
+    <div class="info-card" style="text-align:center">
+        <h2 style="font-size:2rem;margin-bottom:12px">
+            Granthalay is Coming Soon
+        </h2>
+
+        <p>
+            The Android release is not available yet.
+            Updates about its availability will be shared here.
+            Thank you for your interest.
+        </p>
+
+        <div style="margin-top:25px">
+            <span class="status-pill">
+                <span class="status-dot"></span>
+                Coming Soon
+            </span>
+        </div>
+    </div>
 </section>
 
 </main>
 
 <footer>
-<a href="/" aria-label="Illektron Softwares home"><img src="/illektron_3.png" alt="Illektron Softwares"></a>
-<p>© 2026 Illektron Softwares. All rights reserved.</p>
-<p><a href="mailto:illektronsoftwares@gmail.com">Contact</a></p>
+    <a href="/" aria-label="Illektron Softwares home">
+        <img src="/illektron_3.png" alt="Illektron Softwares">
+    </a>
+
+    <p>© 2026 Illektron Softwares. All rights reserved.</p>
+
+    <p>
+        <a href="mailto:illektronsoftwares@gmail.com">Contact</a>
+    </p>
 </footer>
 
 </body>
