@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -342,4 +343,885 @@
             margin-bottom: 10px;
         }
 
-        .installation
+        .installation-step p {
+            color: var(--text-grey);
+            font-size: 0.97rem;
+        }
+
+        .installation-note {
+            max-width: 900px;
+            margin: 30px auto 0;
+            padding: 22px 25px;
+            background: var(--light-blue);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--text-grey);
+            text-align: center;
+        }
+
+        /* INSTALLATION ARCHITECTURE */
+
+        .architecture-section {
+            background: var(--light-blue);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .architecture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+            gap: 22px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .architecture-card {
+            padding: 32px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 8px 28px rgba(20, 65, 90, 0.05);
+        }
+
+        .architecture-card h3 {
+            color: var(--primary-blue);
+            font-size: 1.35rem;
+            margin-bottom: 12px;
+        }
+
+        .architecture-card p {
+            color: var(--text-grey);
+        }
+
+        .architecture-explanation {
+            max-width: 900px;
+            margin: 25px auto 0;
+            padding: 28px 32px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .architecture-explanation p {
+            color: var(--text-grey);
+        }
+
+        /* FEATURES */
+
+        .features-section {
+            background: var(--white);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+            gap: 25px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            padding: 35px 30px;
+            background: var(--white);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 28px rgba(20, 65, 90, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 18px 40px rgba(0, 153, 229, 0.12);
+            border-color: #C8E9F9;
+        }
+
+        .feature-card h3 {
+            color: var(--primary-blue);
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: var(--text-grey);
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        /* PALE SECTIONS */
+
+        .pale-section {
+            background: var(--light-blue);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* DETAIL CARDS */
+
+        .detail-list {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            gap: 20px;
+        }
+
+        .detail-card {
+            padding: 28px 32px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 6px 22px rgba(20, 65, 90, 0.04);
+        }
+
+        .detail-card h3 {
+            color: var(--primary-blue);
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+        }
+
+        .detail-card p {
+            color: var(--text-grey);
+        }
+
+        .detail-card p + p {
+            margin-top: 12px;
+        }
+
+        /* SANSKRIT TERMINOLOGY */
+
+        .term-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+            gap: 22px;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .term-card {
+            text-align: center;
+            padding: 30px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .term-card h3 {
+            color: var(--primary-blue);
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        .term-card p {
+            color: var(--text-grey);
+        }
+
+        /* COMING SOON */
+
+        .coming-soon-section {
+            text-align: center;
+            padding: 85px 25px;
+            background: var(--light-blue);
+            border-top: 1px solid var(--border);
+        }
+
+        .coming-soon-box {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .coming-soon-box h2 {
+            font-size: clamp(2rem, 4vw, 2.7rem);
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+
+        .coming-soon-box h2 span {
+            color: var(--primary-blue);
+        }
+
+        .coming-soon-box p {
+            color: var(--text-grey);
+            max-width: 650px;
+            margin: 0 auto 30px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 45px 20px;
+            border-top: 1px solid var(--border);
+            color: var(--text-grey);
+        }
+
+        footer img {
+            height: 38px;
+            max-width: 180px;
+            object-fit: contain;
+            margin-bottom: 15px;
+            opacity: 0.65;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+            header {
+                padding: 14px 5%;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .brand-name {
+                font-size: 21px;
+            }
+
+            nav {
+                gap: 18px;
+            }
+
+            nav a {
+                font-size: 0.85rem;
+            }
+
+            .hero {
+                padding: 75px 22px;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+                letter-spacing: -1.2px;
+            }
+
+            .hero-description {
+                font-size: 1rem;
+            }
+
+            .product-specs {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 60px 5%;
+            }
+
+            .about-section {
+                padding: 60px 22px;
+            }
+
+            .coming-soon-section {
+                padding: 65px 22px;
+            }
+
+            .detail-card,
+            .architecture-card {
+                padding: 24px 22px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            header {
+                justify-content: center;
+            }
+
+            nav {
+                width: 100%;
+                justify-content: center;
+                gap: 20px;
+            }
+
+            h1 {
+                font-size: 2.1rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+        <a href="/" class="logo" aria-label="Illektron Softwares home">
+            <img src="/illektron_3.png" alt="">
+            <span class="brand-name">ILLEKTRON SOFTWARES</span>
+        </a>
+
+        <nav aria-label="Main navigation">
+            <a href="/">Home</a>
+            <a href="/products/">Products</a>
+            <a href="/about/">About Us</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="hero">
+            <div class="hero-content">
+
+                <img
+                    src="/Granthalay.ico"
+                    alt="Granthalay application icon"
+                    class="product-icon"
+                >
+
+                <h1>
+                    Grantha<span>lay.</span>
+                </h1>
+
+                <div class="eyebrow">
+                    A Thoughtful Browsing Experience
+                </div>
+
+                <p class="hero-description">
+                    A web browser developed by Illektron Softwares,
+                    combining essential browsing features with visual
+                    recognition, advertising protection and optional
+                    Android device-management capabilities.
+                </p>
+
+                <div style="margin-top:30px">
+                    <span class="status-pill">
+                        <span class="status-dot"></span>
+                        Coming Soon
+                    </span>
+                </div>
+
+                <!-- SPECIFICATIONS -->
+
+                <div class="product-specs">
+
+                    <div class="spec-item">
+                        <span>Release Date</span>
+                        <strong>December 6, 2026</strong>
+                    </div>
+
+                    <div class="spec-item">
+                        <span>Version</span>
+                        <strong>Release 1.0.0</strong>
+                    </div>
+
+                    <div class="spec-item">
+                        <span>Supported Platform</span>
+                        <strong>Android</strong>
+                    </div>
+
+                    <div class="spec-item">
+                        <span>License</span>
+                        <strong>Proprietary (All Rights Reserved)</strong>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ABOUT GRANTHALAY -->
+
+        <section class="about-section">
+            <div class="about-content">
+
+                <h2>
+                    About <span>Granthalay.</span>
+                </h2>
+
+                <p>
+                    Granthalay is a web browser developed by Illektron
+                    Softwares. It combines essential browsing features
+                    with a simple interface and optional advanced
+                    device-management capabilities.
+                </p>
+
+                <p>
+                    Its design follows a library-inspired terminology.
+                    Websites are represented as Granths, while browser
+                    tabs are represented as Adhyayas.
+                </p>
+
+                <p>
+                    Granthalay also brings together tools such as
+                    Mayanta, Drishti and Race of Life, alongside
+                    optional device management through Chakravarthy.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- INSTALLATION GUIDE -->
+
+        <section class="installation-section">
+
+            <h2 class="section-heading">
+                Installing <span style="color:var(--primary-blue)">Granthalay.</span>
+            </h2>
+
+            <p class="section-description">
+                Granthalay uses a bundled installation package.
+                Follow these steps when the official release becomes available.
+            </p>
+
+            <div class="installation-steps">
+
+                <div class="installation-step">
+                    <span class="step-number">1</span>
+
+                    <h3>Obtain the Package</h3>
+
+                    <p>
+                        Download the official Granthalay installation
+                        package from the Illektron Softwares website
+                        or its authorised distribution source.
+                    </p>
+                </div>
+
+                <div class="installation-step">
+                    <span class="step-number">2</span>
+
+                    <h3>Open the Installer</h3>
+
+                    <p>
+                        Locate the downloaded package and open it
+                        using Android's built-in package installer.
+                    </p>
+                </div>
+
+                <div class="installation-step">
+                    <span class="step-number">3</span>
+
+                    <h3>Review Permissions</h3>
+
+                    <p>
+                        If Android requests installation permission
+                        for the source, review the request and allow
+                        it only for the official package source.
+                    </p>
+                </div>
+
+                <div class="installation-step">
+                    <span class="step-number">4</span>
+
+                    <h3>Complete Installation</h3>
+
+                    <p>
+                        Follow the installation prompts and complete
+                        the setup. Open Granthalay once installation
+                        has finished.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="installation-note">
+                Granthalay is not yet publicly available. These
+                instructions describe the expected installation
+                process and may be updated before release.
+            </div>
+
+        </section>
+
+        <!-- WHY THIS INSTALLATION METHOD -->
+
+        <section class="architecture-section">
+
+            <h2 class="section-heading">
+                Why This Installation <span style="color:var(--primary-blue)">Method?</span>
+            </h2>
+
+            <p class="section-description">
+                Granthalay follows a two-component architecture
+                that separates its launcher from its browser engine.
+            </p>
+
+            <div class="architecture-grid">
+
+                <div class="architecture-card">
+
+                    <h3>Door</h3>
+
+                    <p>
+                        Door is the primary Granthalay application
+                        that users interact with. It provides the
+                        launcher experience and acts as the entry
+                        point to the browser.
+                    </p>
+
+                </div>
+
+                <div class="architecture-card">
+
+                    <h3>Engine</h3>
+
+                    <p>
+                        Engine contains the browser implementation
+                        and its supporting functionality. It handles
+                        the core browsing experience and integrated
+                        browser tools.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="architecture-explanation">
+
+                <p>
+                    Rather than combining every responsibility into
+                    one application component, Granthalay separates
+                    the launcher and browser engine.
+                </p>
+
+                <p style="margin-top:15px">
+                    The Engine package is bundled within the Door
+                    distribution. This allows the components to be
+                    developed and maintained separately while being
+                    distributed together as Granthalay.
+                </p>
+
+                <p style="margin-top:15px">
+                    This architecture helps organise the application,
+                    separate responsibilities and make future
+                    development more manageable.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- BROWSING PHILOSOPHY -->
+
+        <section class="content-section pale-section">
+
+            <h2 class="section-heading">
+                A Different Browsing Philosophy
+            </h2>
+
+            <p class="section-description">
+                Granthalay follows a consistent browsing experience
+                with deliberate choices about history, privacy and downloads.
+            </p>
+
+            <div class="detail-list">
+
+                <div class="detail-card">
+
+                    <h3>Browsing History</h3>
+
+                    <p>
+                        Granthalay does not provide an option to delete
+                        browsing history. It follows a consistent record
+                        of browsing activity rather than providing an
+                        option to erase it.
+                    </p>
+
+                </div>
+
+                <div class="detail-card">
+
+                    <h3>Private Browsing</h3>
+
+                    <p>
+                        Granthalay does not offer a private browsing mode.
+                        Private browsing does not make users completely
+                        anonymous online, and it can create a misleading
+                        impression of complete privacy.
+                    </p>
+
+                    <p>
+                        Granthalay therefore follows a consistent browsing
+                        experience instead.
+                    </p>
+
+                </div>
+
+                <div class="detail-card">
+
+                    <h3>Downloads</h3>
+
+                    <p>
+                        Granthalay uses Android's existing download system
+                        instead of maintaining a separate download manager.
+                    </p>
+
+                    <p>
+                        The Downloads option opens the device's Downloads
+                        folder, while Android handles download progress
+                        notifications.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- BUILT-IN FEATURES -->
+
+        <section class="features-section">
+
+            <h2 class="section-heading">
+                Built-in Features
+            </h2>
+
+            <p class="section-description">
+                A closer look at the tools integrated into Granthalay.
+            </p>
+
+            <div class="features-grid">
+
+                <div class="feature-card">
+                    <h3>Adhyayas</h3>
+                    <p>
+                        Adhyayas represent browser tabs. They organise
+                        browsing into chapters, keeping active pages
+                        accessible.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Mayanta</h3>
+                    <p>
+                        Mayanta means "end of illusion". It is Granthalay's
+                        built-in ad-blocking system, combining built-in
+                        blocking rules with downloaded filter lists to
+                        block advertisements and certain tracking requests.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Drishti</h3>
+                    <p>
+                        Drishti means vision or sight. It recognises text,
+                        QR codes and barcodes using the camera or images
+                        selected from the gallery.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Screen Drishti</h3>
+                    <p>
+                        Provides quick access to visual recognition through
+                        an Android Quick Settings tile, allowing users to
+                        capture and process on-screen content.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Race of Life</h3>
+                    <p>
+                        An optional 2D offline endless-runner game integrated
+                        into Granthalay. It features different environments,
+                        obstacles, challenges, collectibles and discoveries.
+                        Its connection awareness lets users finish their
+                        journey without interruption when internet connectivity
+                        returns.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SANSKRIT TERMINOLOGY -->
+
+        <section class="content-section pale-section">
+
+            <h2 class="section-heading">
+                The Language of Granthalay
+            </h2>
+
+            <p class="section-description">
+                Granthalay uses Sanskrit terminology to represent
+                familiar elements of the browsing experience.
+            </p>
+
+            <div class="term-grid">
+
+                <div class="term-card">
+                    <h3>Granth</h3>
+                    <p>
+                        Means a book or written work.
+                        In Granthalay, it represents a website.
+                    </p>
+                </div>
+
+                <div class="term-card">
+                    <h3>Adhyaya</h3>
+                    <p>
+                        Means a chapter.
+                        In Granthalay, it represents a browser tab.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CHAKRAVARTHY -->
+
+        <section class="content-section">
+
+            <h2 class="section-heading">
+                Chakravarthy
+            </h2>
+
+            <p class="section-description">
+                Optional device-management capabilities for users
+                who deliberately choose a more controlled device environment.
+            </p>
+
+            <div class="info-card">
+
+                <p>
+                    Chakravarthy is Granthalay's optional Device Owner feature.
+                    It uses Android's DevicePolicyManager framework to manage
+                    selected device settings, such as Private DNS, VPN and
+                    supported restrictions.
+                </p>
+
+                <p>
+                    Activation requires an eligible device provisioning
+                    state and ADB access.
+                </p>
+
+                <p>
+                    Removing Device Owner management generally requires
+                    a factory reset.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- CHHATRAPATI -->
+
+        <section class="content-section pale-section">
+
+            <h2 class="section-heading">
+                Chhatrapati
+            </h2>
+
+            <p class="section-description">
+                A designated custodian for device identification.
+            </p>
+
+            <div class="info-card">
+
+                <p>
+                    Chhatrapati represents the designated custodian
+                    of a device.
+                </p>
+
+                <p>
+                    Granthalay allows the device owner to configure
+                    identification information that can help someone
+                    contact the responsible person if the device is lost.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- ADVANCED DEVICE MANAGEMENT -->
+
+        <section class="content-section">
+
+            <h2 class="section-heading">
+                Advanced Device Management
+            </h2>
+
+            <p class="section-description">
+                Granthalay combines web browsing with optional
+                Android device-management capabilities.
+            </p>
+
+            <div class="info-card">
+
+                <p>
+                    We believe software can offer more than its basic purpose.
+                </p>
+
+                <p>
+                    Granthalay provides optional Android device-management
+                    capabilities for users who deliberately choose a more
+                    controlled device environment.
+                </p>
+
+                <p>
+                    These capabilities require explicit device provisioning
+                    and are not necessary for ordinary browsing.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- COMING SOON -->
+
+        <section class="coming-soon-section">
+
+            <div class="coming-soon-box">
+
+                <h2>
+                    Granthalay is <span>Coming Soon.</span>
+                </h2>
+
+                <p>
+                    The Android release is not available yet.
+                    Updates about its availability will be shared here.
+                    Thank you for your interest.
+                </p>
+
+                <span class="status-pill">
+                    <span class="status-dot"></span>
+                    Coming Soon
+                </span>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <a href="/" aria-label="Illektron Softwares home">
+            <img
+                src="/illektron_3.png"
+                alt="Illektron Softwares"
+            >
+        </a>
+
+        <p>
+            &copy; 2026 Illektron Softwares. All rights reserved.
+        </p>
+
+        <p>
+            <a href="mailto:illektronsoftwares@gmail.com">Contact</a>
+        </p>
+
+    </footer>
+
+</body>
+</html>
+```
