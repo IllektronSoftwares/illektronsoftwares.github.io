@@ -4,9 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#151B22" media="(prefers-color-scheme: dark)">
 <meta name="description" content="The story of Aavirbhava and the beginnings of Illektron Softwares.">
 <title>The Story of Aavirbhava | Illektron Softwares</title>
-<link rel="icon" href="/illektron_3.png">
+
+<link rel="icon" type="image/png" sizes="32x32" href="/illektron_3.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="/illektron_3.png?v=2">
+<link rel="apple-touch-icon" href="/illektron_3.png">
 
 <style>
 :root {
@@ -234,6 +238,66 @@ footer a {
     color: var(--primary-blue);
     text-decoration: none;
     font-weight: 600;
+}
+
+/* AUTOMATIC DARK MODE */
+
+@media (prefers-color-scheme: dark) {
+
+    :root {
+        color-scheme: dark;
+
+        --text-dark: #E8EDF2;
+        --text-grey: #A6B3BF;
+        --white: #151B22;
+        --light-blue: #1B2630;
+        --border: #303D48;
+    }
+
+    body {
+        background: var(--white);
+        color: var(--text-dark);
+    }
+
+    header {
+        background: #151B22;
+        border-bottom-color: var(--border);
+    }
+
+    .brand-name,
+    nav a {
+        color: var(--text-dark);
+    }
+
+    nav a:hover,
+    nav a[aria-current=page] {
+        color: var(--primary-blue);
+    }
+
+    .content-section {
+        background: #151B22;
+    }
+
+    .article strong {
+        color: var(--text-dark);
+    }
+
+    .article p,
+    .article .subtitle {
+        color: var(--text-grey);
+    }
+
+    .closing-quote {
+        background: #1B2630;
+        color: var(--text-dark);
+        border-left-color: var(--primary-blue);
+    }
+
+    footer {
+        background: #111820;
+        border-top-color: var(--border);
+        color: var(--text-grey);
+    }
 }
 
 /* RESPONSIVE — MATCHING HOMEPAGE */
