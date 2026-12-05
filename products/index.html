@@ -1,15 +1,18 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101820" media="(prefers-color-scheme: dark)">
 <meta name="description" content="Explore products developed by Illektron Softwares.">
 <title>Products | Illektron Softwares</title>
 <link rel="icon" type="image/png" href="/illektron_3.png">
 
 <style>
 :root{
+    color-scheme:light;
     --primary-blue:#0099E5;
     --secondary-blue:#38B7F2;
     --text-dark:#252B32;
@@ -17,7 +20,26 @@
     --white:#FFFFFF;
     --light-blue:#F2FAFE;
     --border:#E4EEF4;
+    --hero-background:radial-gradient(circle at top,#EAF8FF 0%,#FFFFFF 65%);
+    --status-background:#EAF8FF;
+    --status-border:#CDEAF9;
     --gradient:linear-gradient(135deg,var(--primary-blue),var(--secondary-blue))
+}
+
+@media(prefers-color-scheme:dark){
+    :root{
+        color-scheme:dark;
+        --primary-blue:#38B7F2;
+        --secondary-blue:#65C9F7;
+        --text-dark:#E8F0F5;
+        --text-grey:#A5B5C0;
+        --white:#101820;
+        --light-blue:#16232D;
+        --border:#293B48;
+        --hero-background:radial-gradient(circle at top,#18364A 0%,#101820 70%);
+        --status-background:#193448;
+        --status-border:#36576A;
+    }
 }
 
 *{
@@ -35,7 +57,8 @@ html{
 body{
     background:var(--white);
     color:var(--text-dark);
-    line-height:1.75
+    line-height:1.75;
+    transition:background-color .25s ease,color .25s ease
 }
 
 a{color:inherit}
@@ -126,7 +149,7 @@ nav a[aria-current="page"]::after{
 .page-hero{
     text-align:center;
     padding:90px 25px 75px;
-    background:radial-gradient(circle at top,#EAF8FF 0%,#FFFFFF 65%);
+    background:var(--hero-background);
     border-bottom:1px solid var(--border)
 }
 
@@ -256,8 +279,8 @@ h1 span{
     padding:7px 15px;
     margin:0 auto 22px;
     border-radius:25px;
-    background:#EAF8FF;
-    border:1px solid #CDEAF9;
+    background:var(--status-background);
+    border:1px solid var(--status-border);
     color:var(--primary-blue);
     font-size:.85rem;
     font-weight:700
@@ -279,7 +302,7 @@ h1 span{
     padding:11px 23px;
     border-radius:7px;
     background:var(--gradient);
-    color:white;
+    color:#FFFFFF;
     text-decoration:none;
     font-weight:700;
     text-align:center;
@@ -348,6 +371,15 @@ footer a{
         width:100%;
         justify-content:center;
         gap:20px
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+    *,
+    *::before,
+    *::after{
+        scroll-behavior:auto!important;
+        transition-duration:.01ms!important
     }
 }
 </style>
