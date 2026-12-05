@@ -9,10 +9,15 @@
 
     <title>Command Calc | Illektron Softwares</title>
 
-    <link rel="icon" type="image/png" href="/illektron_3.png">
+    <!-- FAVICON -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/illektron_3.png?v=2">
+    <link rel="icon" type="image/png" sizes="16x16" href="/illektron_3.png?v=2">
+    <link rel="apple-touch-icon" href="/illektron_3.png">
 
     <style>
         :root {
+            color-scheme: light;
+
             --primary-blue: #0099E5;
             --secondary-blue: #38B7F2;
             --text-dark: #252B32;
@@ -472,6 +477,100 @@
                 font-size: 2.1rem;
             }
         }
+
+        /* AUTOMATIC DARK MODE */
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                color-scheme: dark;
+
+                --text-dark: #E8EDF2;
+                --text-grey: #A6B3BF;
+                --white: #151B22;
+                --light-blue: #1B2630;
+                --border: #303D48;
+            }
+
+            body {
+                background: #151B22;
+                color: var(--text-dark);
+            }
+
+            header {
+                background: #151B22;
+                border-bottom-color: var(--border);
+            }
+
+            .hero {
+                background: radial-gradient(
+                    circle at top,
+                    #17384B 0%,
+                    #151B22 70%
+                );
+                border-bottom-color: var(--border);
+            }
+
+            .button-secondary {
+                background: #202C36;
+                color: #55BDF2;
+                border-color: #35556A;
+            }
+
+            .button-secondary:hover {
+                background: #293B49;
+            }
+
+            .spec-item,
+            .feature-card {
+                background: #1B2630;
+                border-color: var(--border);
+                box-shadow: 0 8px 28px rgba(0, 0, 0, 0.15);
+            }
+
+            .spec-item:hover,
+            .feature-card:hover {
+                border-color: #28658A;
+                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            }
+
+            .about-section {
+                background: #1B2630;
+                border-color: var(--border);
+            }
+
+            .features-section {
+                background: #151B22;
+            }
+
+            .opensource-section {
+                background: #1B2630;
+                border-top-color: var(--border);
+            }
+
+            footer {
+                background: #151B22;
+                border-top-color: var(--border);
+            }
+
+            .hero-description,
+            .section-description,
+            .about-content p,
+            .feature-card p,
+            .opensource-box p {
+                color: var(--text-grey);
+            }
+
+            .brand-name,
+            nav a {
+                color: var(--text-dark);
+            }
+
+            nav a:hover {
+                color: #55BDF2;
+            }
+        }
+
+        /* REDUCED MOTION */
 
         @media (prefers-reduced-motion: reduce) {
             *,
