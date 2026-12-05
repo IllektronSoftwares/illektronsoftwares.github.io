@@ -1,13 +1,16 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#151B22" media="(prefers-color-scheme: dark)">
 <meta name="description" content="Learn about Illektron Softwares and the story of Aavirbhava.">
 <title>About Us | Illektron Softwares</title>
-<link rel="icon" href="/illektron_3.png">
+
+<link rel="icon" type="image/png" sizes="32x32" href="/illektron_3.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="/illektron_3.png?v=2">
+<link rel="apple-touch-icon" href="/illektron_3.png">
 
 <style>
 :root {
@@ -399,6 +402,105 @@ footer a {
 
 .return-link:hover {
     text-decoration: underline;
+}
+
+/* AUTOMATIC DARK MODE */
+
+@media (prefers-color-scheme: dark) {
+
+    :root {
+        color-scheme: dark;
+
+        --text-dark: #E8EDF2;
+        --text-grey: #A6B3BF;
+        --white: #151B22;
+        --light-blue: #1B2630;
+        --border: #303D48;
+    }
+
+    body {
+        background: var(--white);
+        color: var(--text-dark);
+    }
+
+    header {
+        background: #151B22;
+        border-bottom-color: var(--border);
+    }
+
+    .brand-name,
+    nav a {
+        color: var(--text-dark);
+    }
+
+    .page-hero {
+        background: radial-gradient(
+            circle at top,
+            #1B3444 0%,
+            #151B22 65%
+        );
+        border-bottom-color: var(--border);
+    }
+
+    .info-card,
+    .feature-card {
+        background: #1B232C;
+        border-color: var(--border);
+        box-shadow: 0 8px 28px rgba(0,0,0,.15);
+    }
+
+    .feature-card:hover {
+        box-shadow: 0 15px 35px rgba(0,153,229,.12);
+    }
+
+    .pale-section {
+        background: #111820;
+        border-top-color: var(--border);
+        border-bottom-color: var(--border);
+    }
+
+    .story-card {
+        background: linear-gradient(
+            135deg,
+            #1B3444,
+            #1B232C
+        );
+        border-color: #28516A;
+        box-shadow: 0 8px 28px rgba(0,0,0,.15);
+    }
+
+    .story-card:hover {
+        box-shadow: 0 18px 40px rgba(0,153,229,.12);
+    }
+
+    .status-pill {
+        background: #1B3444;
+        border-color: #28516A;
+    }
+
+    .closing-quote {
+        background: #1B2630;
+        color: var(--text-dark);
+    }
+
+    footer {
+        background: #111820;
+        border-top-color: var(--border);
+    }
+
+    .article strong {
+        color: var(--text-dark);
+    }
+
+    .info-card p,
+    .feature-card p,
+    .story-card p,
+    .page-hero p,
+    .article p,
+    .article .subtitle,
+    .contact p {
+        color: var(--text-grey);
+    }
 }
 
 /* MOBILE — MATCHING HOMEPAGE */
