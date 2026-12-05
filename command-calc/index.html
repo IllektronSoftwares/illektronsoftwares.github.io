@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="theme-color" content="#FFFFFF">
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#151B22" media="(prefers-color-scheme: dark)">
     <meta name="description" content="Command Calc is a free command-line mathematical toolkit developed by Illektron Softwares.">
 
     <title>Command Calc | Illektron Softwares</title>
@@ -411,6 +412,21 @@
             font-size: 0.9rem;
         }
 
+        .footer-contact {
+            display: inline-block;
+            margin-top: 8px;
+            color: var(--primary-blue);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: opacity 0.2s ease;
+        }
+
+        .footer-contact:hover {
+            opacity: 0.75;
+            text-decoration: underline;
+        }
+
         /* MOBILE */
 
         @media (max-width: 600px) {
@@ -803,6 +819,10 @@
         <p>
             &copy; 2026 Illektron Softwares. All rights reserved.
         </p>
+
+        <a class="footer-contact" href="mailto:illektronsoftwares@gmail.com">
+            Contact
+        </a>
     </footer>
 
 </body>
