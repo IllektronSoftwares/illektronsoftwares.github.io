@@ -8,6 +8,7 @@
     <meta name="description" content="Illektron Softwares develops practical digital tools and applications with a focus on usability, thoughtful engineering, and continuous improvement.">
 
     <title>Illektron Softwares | Software made with purpose</title>
+    <link rel="icon" type="image/png" href="/illektron_3.png">
 
     <style>
         :root {
@@ -134,13 +135,13 @@
         }
 
         .hero-brand-logo {
-    display: block;
-    width: auto;
-    height: 110px;
-    max-width: min(280px, 85vw);
-    object-fit: contain;
-    margin: 0 auto 24px;
-}
+            display: block;
+            width: auto;
+            height: 110px;
+            max-width: min(280px, 85vw);
+            object-fit: contain;
+            margin: 0 auto 24px;
+        }
 
         h1 {
             font-size: clamp(2.5rem, 6vw, 4.2rem);
@@ -206,127 +207,6 @@
         .button-secondary:hover {
             background: var(--light-blue);
             transform: translateY(-2px);
-        }
-
-        /* Products */
-
-        .products {
-            padding: 85px 6%;
-            text-align: center;
-        }
-
-        .section-heading {
-            font-size: clamp(2rem, 4vw, 2.6rem);
-            letter-spacing: -1px;
-            margin-bottom: 15px;
-        }
-
-        .section-heading span {
-            color: var(--primary-blue);
-        }
-
-        .section-description {
-            max-width: 650px;
-            margin: 0 auto 45px;
-            color: var(--text-grey);
-            font-size: 1.05rem;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-            gap: 25px;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .card {
-            padding: 40px 35px;
-            background: var(--white);
-            border-radius: 12px;
-            text-decoration: none;
-            color: inherit;
-            border: 1px solid var(--border);
-            box-shadow: 0 8px 28px rgba(20, 65, 90, 0.05);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 350px;
-            position: relative;
-            overflow: hidden;
-            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-        }
-
-        .card::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: var(--gradient);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-7px);
-            box-shadow: 0 18px 40px rgba(0, 153, 229, 0.12);
-            border-color: #C8E9F9;
-        }
-
-        .card:hover::before {
-            opacity: 1;
-        }
-
-        /* Product Icons */
-
-        .card-icon {
-            height: 75px;
-            width: 75px;
-            object-fit: contain;
-            margin-bottom: 25px;
-            border-radius: 16px;
-            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.07);
-        }
-
-        .card h3 {
-            font-size: 1.8rem;
-            color: var(--primary-blue);
-            margin-bottom: 15px;
-        }
-
-        .card p {
-            color: var(--text-grey);
-            font-size: 1rem;
-            line-height: 1.8;
-            margin-bottom: 30px;
-            flex-grow: 1;
-        }
-
-        .card-button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            padding: 12px 25px;
-            background: var(--gradient);
-            color: var(--white);
-            border-radius: 30px;
-            font-weight: 700;
-            font-size: 0.9rem;
-            margin-top: auto;
-            box-shadow: 0 5px 16px rgba(0, 153, 229, 0.2);
-            transition: box-shadow 0.2s ease;
-        }
-
-        .card-button::after {
-            content: "→";
-            font-size: 1.1rem;
-        }
-
-        .card:hover .card-button {
-            box-shadow: 0 8px 24px rgba(0, 153, 229, 0.3);
         }
 
         /* About Section */
@@ -452,23 +332,6 @@
                 font-size: 1rem;
             }
 
-            .products {
-                padding: 60px 5%;
-            }
-
-            .section-description {
-                margin-bottom: 30px;
-            }
-
-            .grid {
-                gap: 22px;
-            }
-
-            .card {
-                padding: 35px 25px;
-                min-height: 320px;
-            }
-
             .about {
                 padding: 60px 22px;
             }
@@ -515,7 +378,7 @@
 
     <nav aria-label="Main navigation">
         <a href="/">Home</a>
-        <a href="/#products">Products</a>
+        <a href="/products/">Products</a>
         <a href="/about/">About Us</a>
     </nav>
 </header>
@@ -539,73 +402,13 @@
         </p>
 
         <div class="hero-buttons">
-            <a href="#products" class="button button-primary">
+            <a href="/products/" class="button button-primary">
                 Explore Products →
             </a>
 
             <a href="/about/" class="button button-secondary">
                 Our Story
             </a>
-        </div>
-    </section>
-
-    <!-- Products Section -->
-
-    <section id="products" class="products">
-        <h2 class="section-heading">
-            Our Products<span>.</span>
-        </h2>
-
-        <p class="section-description">
-            Every project begins with an idea and a purpose.
-            Explore the applications we're building.
-        </p>
-
-        <div class="grid">
-
-            <!-- Granthalay -->
-
-            <a href="/granthalay/" class="card">
-                <img
-                    src="/Granthalay.ico"
-                    alt="Granthalay application icon"
-                    class="card-icon"
-                >
-
-                <h3>Granthalay</h3>
-
-                <p>
-                    A clean, focused, and practical browsing experience
-                    designed to make exploring the web simple.
-                </p>
-
-                <span class="card-button">
-                    View Details
-                </span>
-            </a>
-
-            <!-- Command Calc -->
-
-            <a href="/command-calc/" class="card">
-                <img
-                    src="/Command%20calc.ico"
-                    alt="Command Calc application icon"
-                    class="card-icon"
-                >
-
-                <h3>Command Calc</h3>
-
-                <p>
-                    A comprehensive command-line mathematical toolkit
-                    built for calculations, experimentation,
-                    and productivity.
-                </p>
-
-                <span class="card-button">
-                    View Details
-                </span>
-            </a>
-
         </div>
     </section>
 
@@ -652,7 +455,7 @@
             of Illektron Softwares.
         </p>
 
-        <a href="#products" class="button button-primary">
+        <a href="/products/" class="button button-primary">
             Discover Our Products →
         </a>
     </section>
