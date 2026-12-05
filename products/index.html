@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="Explore products developed by Illektron Softwares.">
+<title>Products | Illektron Softwares</title>
+<link rel="icon" type="image/png" href="/illektron_3.png">
+
+<style>
+:root{
+    --primary-blue:#0099E5;
+    --secondary-blue:#38B7F2;
+    --text-dark:#252B32;
+    --text-grey:#687782;
+    --white:#FFFFFF;
+    --light-blue:#F2FAFE;
+    --border:#E4EEF4;
+    --gradient:linear-gradient(135deg,var(--primary-blue),var(--secondary-blue))
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",system-ui,sans-serif
+}
+
+html{
+    scroll-behavior:smooth;
+    scroll-padding-top:90px
+}
+
+body{
+    background:var(--white);
+    color:var(--text-dark);
+    line-height:1.75
+}
+
+a{color:inherit}
+
+a:focus-visible{
+    outline:3px solid var(--primary-blue);
+    outline-offset:4px
+}
+
+/* HEADER */
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 6%;
+    background:var(--white);
+    border-bottom:1px solid var(--border);
+    position:sticky;
+    top:0;
+    z-index:100
+}
+
+.logo{
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    text-decoration:none
+}
+
+.logo img{
+    width:50px;
+    height:50px;
+    max-width:50px;
+    object-fit:contain;
+    transition:transform .3s ease
+}
+
+.logo img:hover{transform:scale(1.04)}
+
+.brand-name{
+    color:var(--text-dark);
+    font-size:21px;
+    font-weight:700;
+    letter-spacing:0;
+    white-space:nowrap
+}
+
+nav{
+    display:flex;
+    align-items:center;
+    gap:30px
+}
+
+nav a{
+    text-decoration:none;
+    color:var(--text-dark);
+    font-weight:600;
+    font-size:.95rem;
+    transition:color .2s ease;
+    position:relative;
+    white-space:nowrap
+}
+
+nav a::after{
+    content:"";
+    position:absolute;
+    width:0;
+    height:2px;
+    bottom:-6px;
+    left:0;
+    background:var(--primary-blue);
+    transition:width .25s ease
+}
+
+nav a:hover,
+nav a[aria-current=page]{
+    color:var(--primary-blue)
+}
+
+nav a:hover::after,
+nav a[aria-current=page]::after{
+    width:100%
+}
+
+/* HERO */
+
+.page-hero{
+    text-align:center;
+    padding:90px 25px 75px;
+    background:radial-gradient(circle at top,#EAF8FF 0%,#FFFFFF 65%);
+    border-bottom:1px solid var(--border)
+}
+
+.eyebrow{
+    color:var(--primary-blue);
+    font-size:.85rem;
+    font-weight:700;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-bottom:15px
+}
+
+h1{
+    font-size:clamp(2.5rem,6vw,4rem);
+    line-height:1.15;
+    letter-spacing:-1.8px;
+    margin-bottom:22px
+}
+
+h1 span{
+    background:var(--gradient);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent
+}
+
+.page-hero p{
+    max-width:720px;
+    margin:0 auto;
+    color:var(--text-grey);
+    font-size:1.1rem
+}
+
+/* PRODUCTS */
+
+.products-section{
+    padding:75px 6%
+}
+
+.section-title{
+    text-align:center;
+    font-size:clamp(2rem,4vw,2.6rem);
+    letter-spacing:-1px;
+    margin-bottom:15px
+}
+
+.section-description{
+    max-width:700px;
+    margin:0 auto 45px;
+    text-align:center;
+    color:var(--text-grey)
+}
+
+.product-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));
+    gap:28px;
+    max-width:1000px;
+    margin:0 auto
+}
+
+.product-card{
+    display:flex;
+    flex-direction:column;
+    padding:35px;
+    background:var(--white);
+    border:1px solid var(--border);
+    border-radius:14px;
+    box-shadow:0 8px 28px rgba(20,65,90,.05);
+    transition:transform .25s ease,box-shadow .25s ease
+}
+
+.product-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 15px 35px rgba(0,153,229,.1)
+}
+
+.product-icon{
+    width:76px;
+    height:76px;
+    object-fit:contain;
+    margin-bottom:25px
+}
+
+.product-card h2{
+    font-size:1.8rem;
+    margin-bottom:8px
+}
+
+.product-card h2 span{
+    background:var(--gradient);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent
+}
+
+.product-tagline{
+    color:var(--primary-blue);
+    font-size:.85rem;
+    font-weight:700;
+    letter-spacing:1px;
+    margin-bottom:16px
+}
+
+.product-description{
+    color:var(--text-grey);
+    font-size:.97rem;
+    margin-bottom:25px;
+    flex-grow:1
+}
+
+.product-status{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    width:fit-content;
+    padding:7px 15px;
+    margin-bottom:22px;
+    border-radius:25px;
+    background:#EAF8FF;
+    border:1px solid #CDEAF9;
+    color:var(--primary-blue);
+    font-size:.85rem;
+    font-weight:700
+}
+
+.status-dot{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:var(--primary-blue)
+}
+
+.product-button{
+    display:inline-block;
+    width:fit-content;
+    padding:11px 23px;
+    border-radius:7px;
+    background:var(--gradient);
+    color:white;
+    text-decoration:none;
+    font-weight:700;
+    transition:opacity .2s ease,transform .2s ease
+}
+
+.product-button:hover{
+    opacity:.9;
+    transform:translateY(-2px)
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:45px 20px;
+    border-top:1px solid var(--border);
+    color:var(--text-grey)
+}
+
+footer img{
+    height:38px;
+    max-width:180px;
+    object-fit:contain;
+    margin-bottom:15px;
+    opacity:.75
+}
+
+footer p{font-size:.9rem}
+
+footer a{
+    color:var(--primary-blue);
+    text-decoration:none;
+    font-weight:600
+}
+
+/* RESPONSIVE */
+
+@media(max-width:600px){
+
+    header{
+        padding:14px 5%;
+        flex-wrap:wrap;
+        gap:15px
+    }
+
+    .brand-name{font-size:21px}
+
+    nav{gap:18px}
+
+    nav a{font-size:.85rem}
+
+    .page-hero{padding:70px 20px 60px}
+
+    .products-section{padding:55px 5%}
+
+    .product-card{padding:28px}
+}
+
+@media(max-width:380px){
+
+    header{justify-content:center}
+
+    nav{
+        width:100%;
+        justify-content:center;
+        gap:20px
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <a href="/" class="logo" aria-label="Illektron Softwares home">
+        <img src="/illektron_3.png" alt="">
+        <span class="brand-name">ILLEKTRON SOFTWARES</span>
+    </a>
+
+    <nav aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/products/" aria-current="page">Products</a>
+        <a href="/about/">About Us</a>
+    </nav>
+
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="page-hero">
+
+    <div class="eyebrow">Explore Our Work</div>
+
+    <h1>Our <span>Products.</span></h1>
+
+    <p>
+        Discover software developed by Illektron Softwares.
+        Each product is built with a focus on functionality,
+        thoughtful design and practical experiences.
+    </p>
+
+</section>
+
+<!-- PRODUCT LIST -->
+
+<section class="products-section">
+
+    <h2 class="section-title">Explore Our Products</h2>
+
+    <p class="section-description">
+        Software and applications developed under
+        the Illektron Softwares initiative.
+    </p>
+
+    <div class="product-grid">
+
+        <!-- GRANTHALAY -->
+
+        <article class="product-card">
+
+            <img
+                src="/Granthalay.ico"
+                alt="Granthalay application icon"
+                class="product-icon"
+            >
+
+            <h2>Grantha<span>lay.</span></h2>
+
+            <div class="product-tagline">
+                A THOUGHTFUL BROWSING EXPERIENCE
+            </div>
+
+            <p class="product-description">
+                An Android web browser combining essential browsing
+                features with visual recognition, advertising
+                protection and optional device-management capabilities.
+            </p>
+
+            <div class="product-status">
+                <span class="status-dot"></span>
+                Coming Soon
+            </div>
+
+            <a href="/granthalay/" class="product-button">
+                Explore Granthalay
+            </a>
+
+        </article>
+
+        <!-- COMMAND CALC -->
+
+        <article class="product-card">
+
+            <img
+                src="/Command%20calc.ico"
+                alt="Command Calc application icon"
+                class="product-icon"
+            >
+
+            <h2>Command <span>Calc.</span></h2>
+
+            <div class="product-tagline">
+                A COMMAND-BASED CALCULATOR
+            </div>
+
+            <p class="product-description">
+                A lightweight mathematical toolkit offering an
+                interactive command-driven environment with
+                multiple calculation modes and tools for students.
+            </p>
+
+            <div class="product-status">
+                <span class="status-dot"></span>
+                Available
+            </div>
+
+            <a href="/command-calc/" class="product-button">
+                Explore Command Calc
+            </a>
+
+        </article>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <a href="/" aria-label="Illektron Softwares home">
+        <img src="/illektron_3.png" alt="Illektron Softwares">
+    </a>
+
+    <p>© 2026 Illektron Softwares. All rights reserved.</p>
+
+    <p>
+        <a href="mailto:illektronsoftwares@gmail.com">Contact</a>
+    </p>
+
+</footer>
+
+</body>
+</html>
