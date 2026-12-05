@@ -488,6 +488,29 @@
             margin-top: 12px;
         }
 
+        /* INFORMATION CARDS */
+
+        .info-card {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 28px 32px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 6px 22px rgba(20, 65, 90, 0.04);
+            font-family: "Segoe UI", system-ui, sans-serif;
+        }
+
+        .info-card p {
+            color: var(--text-grey);
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .info-card p + p {
+            margin-top: 12px;
+        }
+
         /* SANSKRIT TERMINOLOGY */
 
         .term-grid {
@@ -624,7 +647,8 @@
             }
 
             .detail-card,
-            .architecture-card {
+            .architecture-card,
+            .info-card {
                 padding: 24px 22px;
             }
         }
@@ -644,8 +668,6 @@
                 font-size: 2.1rem;
             }
         }
-
-
 
         /* AUTOMATIC DARK MODE */
 
@@ -700,6 +722,7 @@
             .architecture-explanation,
             .feature-card,
             .detail-card,
+            .info-card,
             .term-card {
                 background: #1B2630;
                 border-color: var(--border);
@@ -746,6 +769,7 @@
             .architecture-explanation p,
             .feature-card p,
             .detail-card p,
+            .info-card p,
             .term-card p,
             .coming-soon-box p {
                 color: var(--text-grey);
