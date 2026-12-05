@@ -1,10 +1,12 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="theme-color" content="#FFFFFF">
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#101820" media="(prefers-color-scheme: dark)">
     <meta name="description" content="Illektron Softwares develops practical digital tools and applications with a focus on usability, thoughtful engineering, and continuous improvement.">
 
     <title>Illektron Softwares | Software made with purpose</title>
@@ -12,6 +14,8 @@
 
     <style>
         :root {
+            color-scheme: light;
+
             --primary-blue: #0099E5;
             --secondary-blue: #38B7F2;
             --text-dark: #252B32;
@@ -19,7 +23,23 @@
             --white: #FFFFFF;
             --light-blue: #F2FAFE;
             --border: #E4EEF4;
+            --hero-background: radial-gradient(circle at top, #EAF8FF 0%, #FFFFFF 65%);
             --gradient: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                color-scheme: dark;
+
+                --primary-blue: #38B7F2;
+                --secondary-blue: #65C9F7;
+                --text-dark: #E8F0F5;
+                --text-grey: #A5B5C0;
+                --white: #101820;
+                --light-blue: #16232D;
+                --border: #293B48;
+                --hero-background: radial-gradient(circle at top, #18364A 0%, #101820 70%);
+            }
         }
 
         * {
@@ -38,6 +58,7 @@
             background: var(--white);
             color: var(--text-dark);
             line-height: 1.75;
+            transition: background-color 0.25s ease, color 0.25s ease;
         }
 
         a {
@@ -130,7 +151,7 @@
         .hero {
             text-align: center;
             padding: 110px 25px 100px;
-            background: radial-gradient(circle at top, #EAF8FF 0%, #FFFFFF 65%);
+            background: var(--hero-background);
             border-bottom: 1px solid var(--border);
         }
 
@@ -189,7 +210,7 @@
 
         .button-primary {
             background: var(--gradient);
-            color: var(--white);
+            color: #FFFFFF;
             box-shadow: 0 5px 16px rgba(0, 153, 229, 0.2);
         }
 
@@ -202,6 +223,12 @@
             background: var(--white);
             color: var(--primary-blue);
             border: 1px solid #CDEAF9;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .button-secondary {
+                border-color: #36576A;
+            }
         }
 
         .button-secondary:hover {
