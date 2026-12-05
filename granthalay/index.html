@@ -5,11 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta name="theme-color" content="#FFFFFF">
+    <meta name="theme-color" content="#151B22" media="(prefers-color-scheme: dark)">
     <meta name="description" content="Discover Granthalay by Illektron Softwares — an Android browser combining essential browsing features, visual recognition, ad blocking and optional device management.">
 
     <title>Granthalay | Illektron Softwares</title>
 
-    <link rel="icon" type="image/png" href="/illektron_3.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/illektron_3.png?v=2">
+    <link rel="icon" type="image/png" sizes="16x16" href="/illektron_3.png?v=2">
+    <link rel="apple-touch-icon" href="/illektron_3.png">
 
     <style>
         :root {
@@ -642,6 +645,118 @@
             }
         }
 
+
+
+        /* AUTOMATIC DARK MODE */
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                color-scheme: dark;
+
+                --text-dark: #E8EDF2;
+                --text-grey: #A6B3BF;
+                --white: #151B22;
+                --light-blue: #1B2630;
+                --border: #303D48;
+            }
+
+            body {
+                background: #151B22;
+                color: var(--text-dark);
+            }
+
+            header {
+                background: #151B22;
+                border-bottom-color: var(--border);
+            }
+
+            .brand-name,
+            nav a {
+                color: var(--text-dark);
+            }
+
+            nav a:hover {
+                color: #55BDF2;
+            }
+
+            .hero {
+                background: radial-gradient(
+                    circle at top,
+                    #17384B 0%,
+                    #151B22 70%
+                );
+                border-bottom-color: var(--border);
+            }
+
+            .status-pill {
+                background: #203747;
+                border-color: #35556A;
+                color: #55BDF2;
+            }
+
+            .spec-item,
+            .installation-step,
+            .architecture-card,
+            .architecture-explanation,
+            .feature-card,
+            .detail-card,
+            .term-card {
+                background: #1B2630;
+                border-color: var(--border);
+                box-shadow: 0 8px 28px rgba(0, 0, 0, 0.15);
+            }
+
+            .installation-note {
+                background: #1B2630;
+                border-color: var(--border);
+            }
+
+            .step-number {
+                background: #203747;
+                color: #55BDF2;
+            }
+
+            .about-section,
+            .architecture-section,
+            .pale-section,
+            .coming-soon-section {
+                background: #1B2630;
+                border-color: var(--border);
+            }
+
+            .installation-section,
+            .features-section,
+            .content-section:not(.pale-section) {
+                background: #151B22;
+            }
+
+            .spec-item:hover,
+            .installation-step:hover,
+            .feature-card:hover {
+                border-color: #28658A;
+                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            }
+
+            .hero-description,
+            .section-description,
+            .about-content p,
+            .installation-step p,
+            .installation-note,
+            .architecture-card p,
+            .architecture-explanation p,
+            .feature-card p,
+            .detail-card p,
+            .term-card p,
+            .coming-soon-box p {
+                color: var(--text-grey);
+            }
+
+            footer {
+                background: #151B22;
+                border-top-color: var(--border);
+            }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             *,
             *::before,
@@ -1223,4 +1338,3 @@
 
 </body>
 </html>
-```
