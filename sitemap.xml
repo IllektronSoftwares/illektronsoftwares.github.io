@@ -1,18 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
     <url>
         <loc>https://illektronsoftwares.github.io/</loc>
     </url>
+
+    <url>
+        <loc>https://illektronsoftwares.github.io/products/</loc>
+    </url>
+
     <url>
         <loc>https://illektronsoftwares.github.io/about/</loc>
     </url>
+
     <url>
-        <loc>https://illektronsoftwares.github.io/command-calc/</loc>
+        <loc>https://illektronsoftwares.github.io/about/story/</loc>
     </url>
+
     <url>
         <loc>https://illektronsoftwares.github.io/granthalay/</loc>
     </url>
+
     <url>
-        <loc>https://illektronsoftwares.github.io/story/</loc>
+        <loc>https://illektronsoftwares.github.io/command-calc/</loc>
     </url>
+
 </urlset>
