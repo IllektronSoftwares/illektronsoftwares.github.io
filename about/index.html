@@ -49,7 +49,7 @@ a:focus-visible {
     outline-offset: 4px;
 }
 
-/* HEADER — MATCHING HOMEPAGE */
+/* HEADER */
 
 header {
     display: flex;
@@ -84,7 +84,6 @@ header {
 
 .brand-name {
     color: var(--text-dark);
-    font-family: "Segoe UI",system-ui,sans-serif;
     font-size: 21px;
     font-weight: 700;
     letter-spacing: 0;
@@ -298,7 +297,15 @@ h1 span {
     color: var(--text-grey);
 }
 
+/* KEEP LITERAL -> ARROWS TOGETHER */
+
+.story-arrow,
+.story-card strong {
+    white-space: nowrap;
+}
+
 .story-arrow {
+    flex-shrink: 0;
     font-size: 2rem;
     color: var(--primary-blue);
 }
@@ -503,7 +510,7 @@ footer a {
     }
 }
 
-/* MOBILE — MATCHING HOMEPAGE */
+/* MOBILE */
 
 @media(max-width:600px) {
     header {
