@@ -3,45 +3,75 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="msvalidate.01" content="7033DBBAEC0CF53A05F4071CB8D7238B" />
+
+    <meta name="msvalidate.01" content="7033DBBAEC0CF53A05F4071CB8D7238B">
     <meta property="og:site_name" content="Illektron Softwares">
 
-    <link rel="icon" type="image/png" sizes="32x32" href="/illektron_3.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/illektron_3.png">
-    <link rel="apple-touch-icon" href="/illektron_3.png">
+    <!-- Favicon -->
+    <link
+        rel="icon"
+        type="image/png"
+        sizes="16x16"
+        href="https://illektronsoftwares.github.io/illektron_3.png?v=2"
+    >
 
+    <link
+        rel="icon"
+        type="image/png"
+        sizes="32x32"
+        href="https://illektronsoftwares.github.io/illektron_3.png?v=2"
+    >
+
+    <link
+        rel="shortcut icon"
+        type="image/png"
+        href="https://illektronsoftwares.github.io/illektron_3.png?v=2"
+    >
+
+    <link
+        rel="apple-touch-icon"
+        href="https://illektronsoftwares.github.io/illektron_3.png?v=2"
+    >
+
+    <!-- Browser Theme -->
     <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#101820" media="(prefers-color-scheme: dark)">
-    <meta name="description" content="Illektron Softwares develops practical digital tools and applications with a focus on usability, thoughtful engineering, and continuous improvement.">
 
+    <!-- SEO -->
+    <meta
+        name="description"
+        content="Illektron Softwares develops practical digital tools and applications with a focus on usability, thoughtful engineering, and continuous improvement."
+    >
+
+    <title>Illektron Softwares | Software made with purpose</title>
+
+    <!-- Organization Structured Data -->
     <script type="application/ld+json">
     {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "@id": "https://illektronsoftwares.github.io/#organization",
-      "name": "Illektron Softwares",
-      "alternateName": "Illektron",
-      "url": "https://illektronsoftwares.github.io/",
-      "logo": "https://illektronsoftwares.github.io/illektron_3.png",
-      "description": "Illektron Softwares is an independent software initiative developing practical digital tools and applications."
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "@id": "https://illektronsoftwares.github.io/#organization",
+        "name": "Illektron Softwares",
+        "alternateName": "Illektron",
+        "url": "https://illektronsoftwares.github.io/",
+        "logo": "https://illektronsoftwares.github.io/illektron_3.png",
+        "description": "Illektron Softwares is an independent software initiative developing practical digital tools and applications."
     }
     </script>
 
+    <!-- Website Structured Data -->
     <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "@id": "https://illektronsoftwares.github.io/#website",
-  "name": "Illektron Softwares",
-  "alternateName": [
-    "Illektron"
-  ],
-  "url": "https://illektronsoftwares.github.io/"
-}
-</script>
-    
-    <title>Illektron Softwares | Software made with purpose</title>
-    <link rel="icon" type="image/png" href="/illektron_3.png">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://illektronsoftwares.github.io/#website",
+        "name": "Illektron Softwares",
+        "alternateName": [
+            "Illektron"
+        ],
+        "url": "https://illektronsoftwares.github.io/"
+    }
+    </script>
 
     <style>
         :root {
@@ -380,6 +410,171 @@
 
             nav a {
                 font-size: 0.85rem;
+            }
+
+            .hero {
+                padding: 75px 22px;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+                letter-spacing: -1.2px;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .about {
+                padding: 60px 22px;
+            }
+
+            .closing {
+                padding: 65px 22px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            header {
+                justify-content: center;
+            }
+
+            nav {
+                width: 100%;
+                justify-content: center;
+                gap: 20px;
+            }
+
+            h1 {
+                font-size: 2.1rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="/" class="logo" aria-label="Illektron Softwares home">
+        <img src="/illektron_3.png" alt="">
+        <span class="brand-name">ILLEKTRON SOFTWARES</span>
+    </a>
+
+    <nav aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/products/">Products</a>
+        <a href="/about/">About Us</a>
+    </nav>
+</header>
+
+<main>
+
+    <!-- Hero Section -->
+
+    <section class="hero">
+        <img
+            class="hero-brand-logo"
+            src="/illektron_3.png"
+            alt="Illektron logo"
+        >
+
+        <h1>
+            Software made with
+            <span>purpose.</span>
+        </h1>
+
+        <p>
+            Illektron Softwares develops practical digital tools and
+            applications with a focus on usability, thoughtful
+            engineering, and continuous improvement.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="/products/" class="button button-primary">
+                Explore Products ->
+            </a>
+
+            <a href="/about/" class="button button-secondary">
+                Our Story
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+
+    <section class="about">
+        <div class="about-content">
+
+            <h2>
+                Built on curiosity.
+                <span>Driven by purpose.</span>
+            </h2>
+
+            <p>
+                Illektron Softwares is an independent initiative
+                dedicated to turning ideas into useful software.
+                We believe technology should be practical,
+                thoughtfully designed, and continuously improved.
+            </p>
+
+            <p>
+                From exploring new possibilities to refining
+                everyday tools, our journey is about learning,
+                building, and creating meaningful digital experiences.
+            </p>
+
+            <a href="/about/" class="button button-primary about-link">
+                Discover Our Story ->
+            </a>
+
+        </div>
+    </section>
+
+    <!-- Closing Section -->
+
+    <section class="closing">
+        <h2>
+            Ideas become
+            <span>possibilities.</span>
+        </h2>
+
+        <p>
+            Explore our projects and follow the journey
+            of Illektron Softwares.
+        </p>
+
+        <a href="/products/" class="button button-primary">
+            Discover Our Products ->
+        </a>
+    </section>
+
+</main>
+
+<!-- Footer -->
+
+<footer>
+    <img src="/illektron_3.png" alt="Illektron Softwares logo">
+
+    <p>
+        &copy; 2026 Illektron Softwares. All rights reserved.
+    </p>
+
+    <a class="footer-contact" href="mailto:illektronsoftwares@gmail.com">
+        Contact
+    </a>
+</footer>
+
+</body>
+</html>: 0.85rem;
             }
 
             .hero {
