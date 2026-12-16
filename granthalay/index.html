@@ -263,6 +263,191 @@
             text-align: center;
         }
 
+        /* SCREENSHOT SHOWCASE */
+
+        .screenshot-section {
+            background: var(--white);
+            padding: 75px 6%;
+            border-bottom: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .screenshot-header {
+            max-width: 1100px;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .screenshot-header h2 {
+            font-size: clamp(1.8rem, 4vw, 2.4rem);
+            letter-spacing: -1px;
+        }
+
+        .screenshot-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .screenshot-arrow {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            background: var(--white);
+            color: var(--primary-blue);
+            font-size: 23px;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .screenshot-arrow:hover:not(:disabled) {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .screenshot-arrow:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        .screenshot-track {
+            display: flex;
+            gap: 22px;
+            max-width: 1100px;
+            margin: auto;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            padding: 10px 2px 25px;
+        }
+
+        .screenshot-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .screenshot-card {
+            flex: 0 0 260px;
+            scroll-snap-align: start;
+            cursor: pointer;
+            text-align: center;
+            border: none;
+            background: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .screenshot-card img {
+            display: block;
+            width: 100%;
+            height: 420px;
+            object-fit: contain;
+            background: var(--light-blue);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 8px;
+            box-shadow: 0 8px 25px rgba(20, 65, 90, 0.08);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .screenshot-card:hover img {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 153, 229, 0.14);
+        }
+
+        .screenshot-card h3 {
+            margin-top: 15px;
+            font-size: 1.05rem;
+            color: var(--text-dark);
+        }
+
+        .screenshot-card p {
+            color: var(--text-grey);
+            font-size: 0.9rem;
+        }
+
+        .screenshot-hint {
+            max-width: 1100px;
+            margin: 0 auto;
+            color: var(--text-grey);
+            font-size: 0.85rem;
+        }
+
+        /* SCREENSHOT PREVIEW */
+
+        .screenshot-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            background: rgba(0, 0, 0, 0.90);
+        }
+
+        .screenshot-modal.active {
+            display: flex;
+        }
+
+        .screenshot-modal img {
+            max-width: min(85vw, 500px);
+            max-height: 85vh;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+
+        .modal-close,
+        .modal-nav {
+            position: absolute;
+            border: none;
+            background: rgba(255,255,255,0.15);
+            color: white;
+            cursor: pointer;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close {
+            top: 22px;
+            right: 25px;
+            width: 45px;
+            height: 45px;
+            font-size: 28px;
+        }
+
+        .modal-nav {
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            font-size: 25px;
+        }
+
+        .modal-prev {
+            left: 20px;
+        }
+
+        .modal-next {
+            right: 20px;
+        }
+
+        .modal-caption {
+            position: absolute;
+            bottom: 20px;
+            left: 15px;
+            right: 15px;
+            color: white;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
         /* ABOUT */
 
         .about-section {
@@ -651,6 +836,30 @@
             .info-card {
                 padding: 24px 22px;
             }
+
+            .screenshot-section {
+                padding: 60px 5%;
+            }
+
+            .screenshot-header {
+                align-items: center;
+            }
+
+            .screenshot-card {
+                flex-basis: 230px;
+            }
+
+            .screenshot-card img {
+                height: 370px;
+            }
+
+            .modal-prev {
+                left: 8px;
+            }
+
+            .modal-next {
+                right: 8px;
+            }
         }
 
         @media (max-width: 380px) {
@@ -666,6 +875,10 @@
 
             h1 {
                 font-size: 2.1rem;
+            }
+
+            .screenshot-header {
+                flex-wrap: wrap;
             }
         }
 
@@ -775,6 +988,22 @@
                 color: var(--text-grey);
             }
 
+            .screenshot-section {
+                background: #151B22;
+                border-color: var(--border);
+            }
+
+            .screenshot-card img {
+                background: #1B2630;
+                border-color: var(--border);
+                box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            }
+
+            .screenshot-arrow {
+                background: #1B2630;
+                border-color: var(--border);
+            }
+
             footer {
                 background: #151B22;
                 border-top-color: var(--border);
@@ -844,8 +1073,6 @@
                     </span>
                 </div>
 
-                <!-- SPECIFICATIONS -->
-
                 <div class="product-specs">
 
                     <div class="spec-item">
@@ -872,6 +1099,148 @@
 
             </div>
         </section>
+
+        <!-- SCREENSHOT SHOWCASE -->
+
+        <section class="screenshot-section" aria-label="Granthalay screenshots">
+
+            <div class="screenshot-header">
+                <div>
+                    <h2 class="section-heading" style="text-align:left; margin-bottom:0">
+                        Explore Granthalay
+                    </h2>
+                    <p style="color:var(--text-grey); margin-top:5px">
+                        Take a closer look at the experience.
+                    </p>
+                </div>
+
+                <div class="screenshot-controls">
+                    <button
+                        class="screenshot-arrow"
+                        id="screenshotPrev"
+                        aria-label="Previous screenshots"
+                        type="button"
+                    >&#8592;</button>
+
+                    <button
+                        class="screenshot-arrow"
+                        id="screenshotNext"
+                        aria-label="Next screenshots"
+                        type="button"
+                    >&#8594;</button>
+                </div>
+            </div>
+
+            <div class="screenshot-track" id="screenshotTrack">
+
+                <button class="screenshot-card" type="button" data-index="0"
+                    aria-label="View Granthalay home screen">
+                    <img src="images/home.jpg" alt="Granthalay home screen" loading="lazy">
+                    <h3>Granthalay</h3>
+                    <p>Your browsing home</p>
+                </button>
+
+                <button class="screenshot-card" type="button" data-index="1"
+                    aria-label="View Adhyayas">
+                    <img src="images/tab.jpg" alt="Granthalay Adhyayas tab interface" loading="lazy">
+                    <h3>Adhyayas</h3>
+                    <p>Organised browsing</p>
+                </button>
+
+                <button class="screenshot-card" type="button" data-index="2"
+                    aria-label="View Mayanta">
+                    <img src="images/mayanta.jpg" alt="Granthalay Mayanta ad blocking" loading="lazy">
+                    <h3>Mayanta</h3>
+                    <p>Built-in ad blocking</p>
+                </button>
+
+                <button class="screenshot-card" type="button" data-index="3"
+                    aria-label="View Drishti">
+                    <img src="images/drishti.jpg" alt="Granthalay Drishti visual recognition" loading="lazy">
+                    <h3>Drishti</h3>
+                    <p>Visual recognition</p>
+                </button>
+
+                <button class="screenshot-card" type="button" data-index="4"
+                    aria-label="View Chakravarthy settings">
+                    <img src="images/dpmsettings.jpg" alt="Chakravarthy device settings" loading="lazy">
+                    <h3>Chakravarthy</h3>
+                    <p>Device settings</p>
+                </button>
+
+                <button class="screenshot-card" type="button" data-index="5"
+                    aria-label="View device management">
+                    <img src="images/dpmaction.jpg" alt="Chakravarthy device management" loading="lazy">
+                    <h3>Device Management</h3>
+                    <p>Advanced controls</p>
+                </button>
+
+                <button class="screenshot-card" type="button" data-index="6"
+                    aria-label="View Chhatrapati">
+                    <img src="images/id.jpg" alt="Chhatrapati device identification" loading="lazy">
+                    <h3>Chhatrapati</h3>
+                    <p>Device identification</p>
+                </button>
+
+                <button class="screenshot-card" type="button" data-index="7"
+                    aria-label="View offline experience">
+                    <img src="images/offline.jpg" alt="Granthalay offline experience" loading="lazy">
+                    <h3>Offline Experience</h3>
+                    <p>Designed for continuity</p>
+                </button>
+
+                <button class="screenshot-card" type="button" data-index="8"
+                    aria-label="View Race of Life">
+                    <img src="images/race.jpg" alt="Race of Life game in Granthalay" loading="lazy">
+                    <h3>Race of Life</h3>
+                    <p>Entertainment beyond browsing</p>
+                </button>
+
+            </div>
+
+            <p class="screenshot-hint">
+                Select any screenshot to view it in full size.
+            </p>
+
+        </section>
+
+        <!-- SCREENSHOT MODAL -->
+
+        <div
+            class="screenshot-modal"
+            id="screenshotModal"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Screenshot preview"
+            aria-hidden="true"
+        >
+
+            <button
+                class="modal-close"
+                id="modalClose"
+                type="button"
+                aria-label="Close preview"
+            >&times;</button>
+
+            <button
+                class="modal-nav modal-prev"
+                id="modalPrev"
+                type="button"
+                aria-label="Previous screenshot"
+            >&#8592;</button>
+
+            <img id="modalImage" src="" alt="">
+
+            <button
+                class="modal-nav modal-next"
+                id="modalNext"
+                type="button"
+                aria-label="Next screenshot"
+            >&#8594;</button>
+
+            <p class="modal-caption" id="modalCaption"></p>
+
+        </div>
 
         <!-- ABOUT GRANTHALAY -->
 
@@ -921,9 +1290,7 @@
 
                 <div class="installation-step">
                     <span class="step-number">1</span>
-
                     <h3>Obtain the Package</h3>
-
                     <p>
                         Download the official Granthalay installation
                         package from the Illektron Softwares website
@@ -933,9 +1300,7 @@
 
                 <div class="installation-step">
                     <span class="step-number">2</span>
-
                     <h3>Open the Installer</h3>
-
                     <p>
                         Locate the downloaded package and open it
                         using Android's built-in package installer.
@@ -944,9 +1309,7 @@
 
                 <div class="installation-step">
                     <span class="step-number">3</span>
-
                     <h3>Review Permissions</h3>
-
                     <p>
                         If Android requests installation permission
                         for the source, review the request and allow
@@ -956,9 +1319,7 @@
 
                 <div class="installation-step">
                     <span class="step-number">4</span>
-
                     <h3>Complete Installation</h3>
-
                     <p>
                         Follow the installation prompts and complete
                         the setup. Open Granthalay once installation
@@ -992,29 +1353,23 @@
             <div class="architecture-grid">
 
                 <div class="architecture-card">
-
                     <h3>Door</h3>
-
                     <p>
                         Door is the primary Granthalay application
                         that users interact with. It provides the
                         launcher experience and acts as the entry
                         point to the browser.
                     </p>
-
                 </div>
 
                 <div class="architecture-card">
-
                     <h3>Engine</h3>
-
                     <p>
                         Engine contains the browser implementation
                         and its supporting functionality. It handles
                         the core browsing experience and integrated
                         browser tools.
                     </p>
-
                 </div>
 
             </div>
@@ -1060,51 +1415,40 @@
             <div class="detail-list">
 
                 <div class="detail-card">
-
                     <h3>Browsing History</h3>
-
                     <p>
                         Granthalay does not provide an option to delete
                         browsing history. It follows a consistent record
                         of browsing activity rather than providing an
                         option to erase it.
                     </p>
-
                 </div>
 
                 <div class="detail-card">
-
                     <h3>Private Browsing</h3>
-
                     <p>
                         Granthalay does not offer a private browsing mode.
                         Private browsing does not make users completely
                         anonymous online, and it can create a misleading
                         impression of complete privacy.
                     </p>
-
                     <p>
                         Granthalay therefore follows a consistent browsing
                         experience instead.
                     </p>
-
                 </div>
 
                 <div class="detail-card">
-
                     <h3>Downloads</h3>
-
                     <p>
                         Granthalay uses Android's existing download system
                         instead of maintaining a separate download manager.
                     </p>
-
                     <p>
                         The Downloads option opens the device's Downloads
                         folder, while Android handles download progress
                         notifications.
                     </p>
-
                 </div>
 
             </div>
@@ -1359,6 +1703,174 @@
         </p>
 
     </footer>
+
+    <!-- SCREENSHOT CAROUSEL JAVASCRIPT -->
+
+    <script>
+        const screenshotTrack = document.getElementById("screenshotTrack");
+        const screenshotCards = Array.from(
+            document.querySelectorAll(".screenshot-card")
+        );
+
+        const screenshotPrev = document.getElementById("screenshotPrev");
+        const screenshotNext = document.getElementById("screenshotNext");
+
+        const screenshotModal = document.getElementById("screenshotModal");
+        const modalImage = document.getElementById("modalImage");
+        const modalCaption = document.getElementById("modalCaption");
+
+        const modalClose = document.getElementById("modalClose");
+        const modalPrev = document.getElementById("modalPrev");
+        const modalNext = document.getElementById("modalNext");
+
+        let currentScreenshot = 0;
+        let previousFocusedElement = null;
+
+        const screenshotData = screenshotCards.map(card => ({
+            image: card.querySelector("img").getAttribute("src"),
+            alt: card.querySelector("img").alt,
+            title: card.querySelector("h3").textContent,
+            description: card.querySelector("p").textContent
+        }));
+
+        /* CAROUSEL BUTTONS */
+
+        function updateCarouselButtons() {
+            const maxScroll =
+                screenshotTrack.scrollWidth - screenshotTrack.clientWidth;
+
+            screenshotPrev.disabled = screenshotTrack.scrollLeft <= 2;
+            screenshotNext.disabled =
+                screenshotTrack.scrollLeft >= maxScroll - 2;
+        }
+
+        function scrollScreenshots(direction) {
+            const card = screenshotCards[0];
+
+            if (!card) return;
+
+            const gap = 22;
+            const distance = card.offsetWidth + gap;
+
+            screenshotTrack.scrollBy({
+                left: distance * direction,
+                behavior: "smooth"
+            });
+        }
+
+        screenshotPrev.addEventListener("click", () => {
+            scrollScreenshots(-1);
+        });
+
+        screenshotNext.addEventListener("click", () => {
+            scrollScreenshots(1);
+        });
+
+        screenshotTrack.addEventListener(
+            "scroll",
+            updateCarouselButtons,
+            { passive: true }
+        );
+
+        window.addEventListener("resize", updateCarouselButtons);
+
+        /* IMAGE PREVIEW */
+
+        function showScreenshot(index) {
+            currentScreenshot =
+                (index + screenshotData.length) % screenshotData.length;
+
+            const screenshot = screenshotData[currentScreenshot];
+
+            modalImage.src = screenshot.image;
+            modalImage.alt = screenshot.alt;
+
+            modalCaption.textContent =
+                screenshot.title + " — " + screenshot.description;
+
+            modalPrev.style.display =
+                screenshotData.length > 1 ? "flex" : "none";
+
+            modalNext.style.display =
+                screenshotData.length > 1 ? "flex" : "none";
+        }
+
+        function openScreenshot(index) {
+            previousFocusedElement = document.activeElement;
+
+            showScreenshot(index);
+
+            screenshotModal.classList.add("active");
+            screenshotModal.setAttribute("aria-hidden", "false");
+
+            document.body.style.overflow = "hidden";
+
+            modalClose.focus();
+        }
+
+        function closeScreenshot() {
+            screenshotModal.classList.remove("active");
+            screenshotModal.setAttribute("aria-hidden", "true");
+
+            document.body.style.overflow = "";
+
+            modalImage.src = "";
+
+            if (previousFocusedElement) {
+                previousFocusedElement.focus();
+            }
+        }
+
+        function previousScreenshot() {
+            showScreenshot(currentScreenshot - 1);
+        }
+
+        function nextScreenshot() {
+            showScreenshot(currentScreenshot + 1);
+        }
+
+        screenshotCards.forEach((card, index) => {
+            card.addEventListener("click", () => {
+                openScreenshot(index);
+            });
+        });
+
+        modalClose.addEventListener("click", closeScreenshot);
+        modalPrev.addEventListener("click", previousScreenshot);
+        modalNext.addEventListener("click", nextScreenshot);
+
+        /* CLOSE WHEN CLICKING OUTSIDE IMAGE */
+
+        screenshotModal.addEventListener("click", event => {
+            if (event.target === screenshotModal) {
+                closeScreenshot();
+            }
+        });
+
+        /* KEYBOARD CONTROLS */
+
+        document.addEventListener("keydown", event => {
+            if (!screenshotModal.classList.contains("active")) {
+                return;
+            }
+
+            if (event.key === "Escape") {
+                closeScreenshot();
+            }
+
+            if (event.key === "ArrowLeft") {
+                previousScreenshot();
+            }
+
+            if (event.key === "ArrowRight") {
+                nextScreenshot();
+            }
+        });
+
+        /* INITIAL STATE */
+
+        updateCarouselButtons();
+    </script>
 
 </body>
 </html>
