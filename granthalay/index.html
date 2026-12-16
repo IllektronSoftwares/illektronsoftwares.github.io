@@ -770,9 +770,16 @@
             font-size: 1rem;
             text-decoration: none;
             border: none;
-            opacity: 0.75;
-            cursor: not-allowed;
+            cursor: pointer;
             margin-top: 24px;
+            transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 6px 18px rgba(0, 153, 229, 0.2);
+        }
+
+        .download-button:hover {
+            background: #007FC2;
+            transform: translateY(-2px);
+            box-shadow: 0 9px 24px rgba(0, 153, 229, 0.28);
         }
 
         /* FOOTER */
@@ -1730,17 +1737,17 @@
                     Explore its features and discover a different
                     approach to Android browsing.
                 </p>
-                
+
                 <br>
 
-                <button
+                <a
                     class="download-button"
-                    type="button"
-                    disabled
-                    aria-disabled="true"
+                    href="https://github.com/IllektronSoftwares/Granthalay_Releases/releases/download/v1.0.0/Granthalay-IKTSoftwares.apk"
+                    download="Granthalay-IKTSoftwares.apk"
+                    aria-label="Download Granthalay for Android"
                 >
-                    Coming Soon
-                </button>
+                    Download for Android
+                </a>
 
             </div>
 
