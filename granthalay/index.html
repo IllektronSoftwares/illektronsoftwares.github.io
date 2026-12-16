@@ -48,7 +48,8 @@
             color: inherit;
         }
 
-        a:focus-visible {
+        a:focus-visible,
+        button:focus-visible {
             outline: 3px solid var(--primary-blue);
             outline-offset: 4px;
         }
@@ -78,7 +79,6 @@
             color: var(--text-dark);
             font-size: 21px;
             font-weight: 700;
-            letter-spacing: 0;
             white-space: nowrap;
         }
 
@@ -275,10 +275,6 @@
         .screenshot-header {
             max-width: 1100px;
             margin: 0 auto 25px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
         }
 
         .screenshot-header h2 {
@@ -286,22 +282,41 @@
             letter-spacing: -1px;
         }
 
+        .screenshot-header p {
+            color: var(--text-grey);
+            margin-top: 5px;
+        }
+
+        .screenshot-carousel {
+            max-width: 1190px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
         .screenshot-controls {
             display: flex;
-            gap: 10px;
+            flex-shrink: 0;
+            align-items: center;
         }
 
         .screenshot-arrow {
-            width: 44px;
-            height: 44px;
+            width: 46px;
+            height: 46px;
             flex-shrink: 0;
             border: 1px solid var(--border);
             border-radius: 50%;
             background: var(--white);
             color: var(--primary-blue);
-            font-size: 23px;
+            font-size: 17px;
+            font-weight: 700;
             cursor: pointer;
-            transition: background 0.2s ease, color 0.2s ease;
+            transition: background 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .screenshot-arrow:hover:not(:disabled) {
@@ -310,20 +325,22 @@
         }
 
         .screenshot-arrow:disabled {
-            opacity: 0.35;
+            opacity: 0.3;
             cursor: not-allowed;
         }
 
         .screenshot-track {
             display: flex;
             gap: 22px;
-            max-width: 1100px;
-            margin: auto;
+            flex: 1;
+            min-width: 0;
             overflow-x: auto;
             scroll-behavior: smooth;
             scroll-snap-type: x mandatory;
             scrollbar-width: none;
             padding: 10px 2px 25px;
+            overscroll-behavior-x: contain;
+            -webkit-overflow-scrolling: touch;
         }
 
         .screenshot-track::-webkit-scrollbar {
@@ -412,6 +429,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            backdrop-filter: blur(8px);
         }
 
         .modal-close {
@@ -427,7 +445,8 @@
             transform: translateY(-50%);
             width: 48px;
             height: 48px;
-            font-size: 25px;
+            font-size: 17px;
+            font-weight: 700;
         }
 
         .modal-prev {
@@ -754,6 +773,25 @@
             margin: 0 auto 30px;
         }
 
+        /* DOWNLOAD BUTTON - COMING SOON */
+
+        .download-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 32px;
+            border-radius: 30px;
+            background: var(--primary-blue);
+            color: white;
+            font-weight: 800;
+            font-size: 1rem;
+            text-decoration: none;
+            border: none;
+            opacity: 0.75;
+            cursor: not-allowed;
+            margin-top: 24px;
+        }
+
         /* FOOTER */
 
         footer {
@@ -845,12 +883,57 @@
                 align-items: center;
             }
 
+            /* Overlay arrows on mobile */
+
+            .screenshot-carousel {
+                position: relative;
+                display: block;
+            }
+
+            .screenshot-controls {
+                position: absolute;
+                inset: 0;
+                z-index: 5;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                pointer-events: none;
+            }
+
+            .screenshot-arrow {
+                pointer-events: auto;
+                width: 43px;
+                height: 43px;
+                background: rgba(255, 255, 255, 0.88);
+                backdrop-filter: blur(8px);
+                box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+            }
+
+            .screenshot-prev {
+                margin-left: 5px;
+            }
+
+            .screenshot-next {
+                margin-right: 5px;
+            }
+
+            .screenshot-track {
+                width: 100%;
+                gap: 18px;
+                padding: 10px 3px 25px;
+                scroll-padding-inline: 3px;
+            }
+
             .screenshot-card {
-                flex-basis: 230px;
+                flex: 0 0 230px;
             }
 
             .screenshot-card img {
                 height: 370px;
+            }
+
+            .screenshot-hint {
+                padding: 0 5px;
             }
 
             .modal-prev {
@@ -879,6 +962,10 @@
 
             .screenshot-header {
                 flex-wrap: wrap;
+            }
+
+            .screenshot-card {
+                flex-basis: 215px;
             }
         }
 
@@ -1002,6 +1089,12 @@
             .screenshot-arrow {
                 background: #1B2630;
                 border-color: var(--border);
+                color: #55BDF2;
+            }
+
+            .screenshot-arrow:hover:not(:disabled) {
+                background: var(--primary-blue);
+                color: white;
             }
 
             footer {
@@ -1077,7 +1170,7 @@
 
                     <div class="spec-item">
                         <span>Release Date</span>
-                        <strong>To be Announced</strong>
+                        <strong>17 December 2026</strong>
                     </div>
 
                     <div class="spec-item">
@@ -1105,96 +1198,103 @@
         <section class="screenshot-section" aria-label="Granthalay screenshots">
 
             <div class="screenshot-header">
-                <div>
-                    <h2 class="section-heading" style="text-align:left; margin-bottom:0">
-                        Explore Granthalay
-                    </h2>
-                    <p style="color:var(--text-grey); margin-top:5px">
-                        Take a closer look at the experience.
-                    </p>
-                </div>
+                <h2 class="section-heading" style="text-align:left; margin-bottom:0">
+                    Explore Granthalay
+                </h2>
 
-                <div class="screenshot-controls">
-                    <button
-                        class="screenshot-arrow"
-                        id="screenshotPrev"
-                        aria-label="Previous screenshots"
-                        type="button"
-                    >&#8592;</button>
-
-                    <button
-                        class="screenshot-arrow"
-                        id="screenshotNext"
-                        aria-label="Next screenshots"
-                        type="button"
-                    >&#8594;</button>
-                </div>
+                <p>
+                    Take a closer look at the experience.
+                </p>
             </div>
 
-            <div class="screenshot-track" id="screenshotTrack">
+            <div class="screenshot-carousel">
 
-                <button class="screenshot-card" type="button" data-index="0"
-                    aria-label="View Granthalay home screen">
-                    <img src="images/home.jpg" alt="Granthalay home screen" loading="lazy">
-                    <h3>Granthalay</h3>
-                    <p>Your browsing home</p>
-                </button>
+                <div class="screenshot-controls">
 
-                <button class="screenshot-card" type="button" data-index="1"
-                    aria-label="View Adhyayas">
-                    <img src="images/tab.jpg" alt="Granthalay Adhyayas tab interface" loading="lazy">
-                    <h3>Adhyayas</h3>
-                    <p>Organised browsing</p>
-                </button>
+                    <button
+                        class="screenshot-arrow screenshot-prev"
+                        id="screenshotPrev"
+                        aria-label="Previous screenshots"
+                        aria-controls="screenshotTrack"
+                        type="button"
+                    >&lt;-</button>
 
-                <button class="screenshot-card" type="button" data-index="2"
-                    aria-label="View Mayanta">
-                    <img src="images/mayanta.jpg" alt="Granthalay Mayanta ad blocking" loading="lazy">
-                    <h3>Mayanta</h3>
-                    <p>Built-in ad blocking</p>
-                </button>
+                    <button
+                        class="screenshot-arrow screenshot-next"
+                        id="screenshotNext"
+                        aria-label="Next screenshots"
+                        aria-controls="screenshotTrack"
+                        type="button"
+                    >-&gt;</button>
 
-                <button class="screenshot-card" type="button" data-index="3"
-                    aria-label="View Drishti">
-                    <img src="images/drishti.jpg" alt="Granthalay Drishti visual recognition" loading="lazy">
-                    <h3>Drishti</h3>
-                    <p>Visual recognition</p>
-                </button>
+                </div>
 
-                <button class="screenshot-card" type="button" data-index="4"
-                    aria-label="View Chakravarthy settings">
-                    <img src="images/dpmsettings.jpg" alt="Chakravarthy device settings" loading="lazy">
-                    <h3>Chakravarthy</h3>
-                    <p>Device settings</p>
-                </button>
+                <div class="screenshot-track" id="screenshotTrack">
 
-                <button class="screenshot-card" type="button" data-index="5"
-                    aria-label="View device management">
-                    <img src="images/dpmaction.jpg" alt="Chakravarthy device management" loading="lazy">
-                    <h3>Device Management</h3>
-                    <p>Advanced controls</p>
-                </button>
+                    <button class="screenshot-card" type="button" data-index="0"
+                        aria-label="View Granthalay home screen">
+                        <img src="images/home.jpg" alt="Granthalay home screen" loading="lazy">
+                        <h3>Granthalay</h3>
+                        <p>Your browsing home</p>
+                    </button>
 
-                <button class="screenshot-card" type="button" data-index="6"
-                    aria-label="View Chhatrapati">
-                    <img src="images/id.jpg" alt="Chhatrapati device identification" loading="lazy">
-                    <h3>Chhatrapati</h3>
-                    <p>Device identification</p>
-                </button>
+                    <button class="screenshot-card" type="button" data-index="1"
+                        aria-label="View Adhyayas">
+                        <img src="images/tab.jpg" alt="Granthalay Adhyayas tab interface" loading="lazy">
+                        <h3>Adhyayas</h3>
+                        <p>Organised browsing</p>
+                    </button>
 
-                <button class="screenshot-card" type="button" data-index="7"
-                    aria-label="View offline experience">
-                    <img src="images/offline.jpg" alt="Granthalay offline experience" loading="lazy">
-                    <h3>Offline Experience</h3>
-                    <p>Designed for continuity</p>
-                </button>
+                    <button class="screenshot-card" type="button" data-index="2"
+                        aria-label="View Mayanta">
+                        <img src="images/mayanta.jpg" alt="Granthalay Mayanta ad blocking" loading="lazy">
+                        <h3>Mayanta</h3>
+                        <p>Built-in ad blocking</p>
+                    </button>
 
-                <button class="screenshot-card" type="button" data-index="8"
-                    aria-label="View Race of Life">
-                    <img src="images/race.jpg" alt="Race of Life game in Granthalay" loading="lazy">
-                    <h3>Race of Life</h3>
-                    <p>Entertainment beyond browsing</p>
-                </button>
+                    <button class="screenshot-card" type="button" data-index="3"
+                        aria-label="View Drishti">
+                        <img src="images/drishti.jpg" alt="Granthalay Drishti visual recognition" loading="lazy">
+                        <h3>Drishti</h3>
+                        <p>Visual recognition</p>
+                    </button>
+
+                    <button class="screenshot-card" type="button" data-index="4"
+                        aria-label="View Chakravarthy settings">
+                        <img src="images/dpmsettings.jpg" alt="Chakravarthy device settings" loading="lazy">
+                        <h3>Chakravarthy</h3>
+                        <p>Device settings</p>
+                    </button>
+
+                    <button class="screenshot-card" type="button" data-index="5"
+                        aria-label="View device management">
+                        <img src="images/dpmaction.jpg" alt="Chakravarthy device management" loading="lazy">
+                        <h3>Device Management</h3>
+                        <p>Advanced controls</p>
+                    </button>
+
+                    <button class="screenshot-card" type="button" data-index="6"
+                        aria-label="View Chhatrapati">
+                        <img src="images/id.jpg" alt="Chhatrapati device identification" loading="lazy">
+                        <h3>Chhatrapati</h3>
+                        <p>Device identification</p>
+                    </button>
+
+                    <button class="screenshot-card" type="button" data-index="7"
+                        aria-label="View offline experience">
+                        <img src="images/offline.jpg" alt="Granthalay offline experience" loading="lazy">
+                        <h3>Offline Experience</h3>
+                        <p>Designed for continuity</p>
+                    </button>
+
+                    <button class="screenshot-card" type="button" data-index="8"
+                        aria-label="View Race of Life">
+                        <img src="images/race.jpg" alt="Race of Life game in Granthalay" loading="lazy">
+                        <h3>Race of Life</h3>
+                        <p>Entertainment beyond browsing</p>
+                    </button>
+
+                </div>
 
             </div>
 
@@ -1227,7 +1327,7 @@
                 id="modalPrev"
                 type="button"
                 aria-label="Previous screenshot"
-            >&#8592;</button>
+            >&lt;-</button>
 
             <img id="modalImage" src="" alt="">
 
@@ -1236,7 +1336,7 @@
                 id="modalNext"
                 type="button"
                 aria-label="Next screenshot"
-            >&#8594;</button>
+            >-&gt;</button>
 
             <p class="modal-caption" id="modalCaption"></p>
 
@@ -1667,15 +1767,19 @@
                 </h2>
 
                 <p>
-                    The Android release is not available yet.
+                    The Android release is scheduled for 17 December 2026.
                     Updates about its availability will be shared here.
                     Thank you for your interest.
                 </p>
 
-                <span class="status-pill">
-                    <span class="status-dot"></span>
+                <button
+                    class="download-button"
+                    type="button"
+                    disabled
+                    aria-disabled="true"
+                >
                     Coming Soon
-                </span>
+                </button>
 
             </div>
 
@@ -1708,6 +1812,7 @@
 
     <script>
         const screenshotTrack = document.getElementById("screenshotTrack");
+
         const screenshotCards = Array.from(
             document.querySelectorAll(".screenshot-card")
         );
@@ -1740,6 +1845,7 @@
                 screenshotTrack.scrollWidth - screenshotTrack.clientWidth;
 
             screenshotPrev.disabled = screenshotTrack.scrollLeft <= 2;
+
             screenshotNext.disabled =
                 screenshotTrack.scrollLeft >= maxScroll - 2;
         }
@@ -1749,8 +1855,10 @@
 
             if (!card) return;
 
-            const gap = 22;
-            const distance = card.offsetWidth + gap;
+            const styles = window.getComputedStyle(screenshotTrack);
+            const gap = parseFloat(styles.columnGap) || 0;
+
+            const distance = card.getBoundingClientRect().width + gap;
 
             screenshotTrack.scrollBy({
                 left: distance * direction,
@@ -1786,7 +1894,7 @@
             modalImage.alt = screenshot.alt;
 
             modalCaption.textContent =
-                screenshot.title + " — " + screenshot.description;
+                screenshot.title + " - " + screenshot.description;
 
             modalPrev.style.display =
                 screenshotData.length > 1 ? "flex" : "none";
