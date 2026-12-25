@@ -93,11 +93,11 @@
                 "name": "Granthalay",
                 "applicationCategory": "BrowserApplication",
                 "operatingSystem": "Android",
-                "description": "Granthalay is an Android web browser developed by Illektron Softwares. It combines essential browsing features with Adhyayas, Mayanta ad blocking, Drishti visual recognition, Race of Life and optional device-management capabilities through Chakravarthy.",
-                "softwareVersion": "1.0.0",
+                "description": "Granthalay is an Android web browser developed by Illektron Softwares. It combines essential browsing features with Adhyayas, Mayanta content blocking, Drishti visual recognition, Race of Life and optional device-management capabilities through Chakravarthy.",
+                "softwareVersion": "1.1.0",
                 "datePublished": "2026-12-17",
                 "url": "https://illektronsoftwares.github.io/granthalay/",
-                "downloadUrl": "https://github.com/IllektronSoftwares/Granthalay_Releases/releases/download/v1.0.0/Granthalay-IKTSoftwares.apk",
+                "downloadUrl": "https://github.com/IllektronSoftwares/Granthalay_Releases/releases/download/v1.1.0/Granthalay-IKTSoftwares.apk",
                 "image": "https://illektronsoftwares.github.io/Granthalay.ico",
                 "publisher": {
                     "@id": "https://illektronsoftwares.github.io/#organization"
@@ -849,7 +849,7 @@
             margin: 0 auto 30px;
         }
 
-        /* DOWNLOAD BUTTON */
+        /* DOWNLOAD BUTTONS */
 
         .download-button {
             display: inline-flex;
@@ -873,6 +873,42 @@
             background: #007FC2;
             transform: translateY(-2px);
             box-shadow: 0 9px 24px rgba(0, 153, 229, 0.28);
+        }
+
+        /* HERO BUTTON GROUP */
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .hero-buttons .download-button {
+            margin-top: 0;
+        }
+
+        .changelog-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 28px;
+            border-radius: 30px;
+            background: var(--white);
+            color: var(--primary-blue);
+            border: 1px solid #CDEAF9;
+            font-weight: 800;
+            font-size: 1rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .changelog-button:hover {
+            background: var(--light-blue);
+            transform: translateY(-2px);
         }
 
         /* FOOTER */
@@ -1166,6 +1202,16 @@
                 color: white;
             }
 
+            .changelog-button {
+                background: #1B2630;
+                border-color: #35556A;
+                color: #55BDF2;
+            }
+
+            .changelog-button:hover {
+                background: #203747;
+            }
+
             footer {
                 background: #151B22;
                 border-top-color: var(--border);
@@ -1228,13 +1274,22 @@
                     Android device-management capabilities.
                 </p>
 
-                <div style="margin-top:30px">
+                <div class="hero-buttons">
                     <a
                         class="download-button"
-                        href="https://github.com/IllektronSoftwares/Granthalay_Releases/releases/download/v1.0.0/Granthalay-IKTSoftwares.apk"
+                        href="https://github.com/IllektronSoftwares/Granthalay_Releases/releases/download/v1.1.0/Granthalay-IKTSoftwares.apk"
                         download
                     >
                         Download for Android
+                    </a>
+
+                    <a
+                        class="changelog-button"
+                        href="/granthalaychangelog.txt"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        Read Changelogs
                     </a>
                 </div>
 
@@ -1247,7 +1302,7 @@
 
                     <div class="spec-item">
                         <span>Version</span>
-                        <strong>Release 1.0.0</strong>
+                        <strong>Release 1.1.0</strong>
                     </div>
 
                     <div class="spec-item">
@@ -1644,9 +1699,11 @@
                     <h3>Mayanta</h3>
                     <p>
                         Mayanta means "end of illusion". It is Granthalay's
-                        built-in ad-blocking system, combining built-in
-                        blocking rules with downloaded filter lists to
-                        block advertisements and certain tracking requests.
+                        built-in content-blocking system, combining built-in
+                        blocking rules with downloaded filter lists to block
+                        advertisements, certain tracking requests and
+                        gambling websites. Gambling protection is always
+                        enabled and cannot be disabled or allowlisted.
                     </p>
                 </div>
 
@@ -1838,7 +1895,7 @@
 
                 <a
                     class="download-button"
-                    href="https://github.com/IllektronSoftwares/Granthalay_Releases/releases/download/v1.0.0/Granthalay-IKTSoftwares.apk"
+                    href="https://github.com/IllektronSoftwares/Granthalay_Releases/releases/download/v1.1.0/Granthalay-IKTSoftwares.apk"
                     download="Granthalay-IKTSoftwares.apk"
                     aria-label="Download Granthalay for Android"
                 >
