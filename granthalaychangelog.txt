@@ -1,0 +1,34 @@
+Welcome to Granthalay Browser ©Illektron Softwares
+
+      A Modern Android Web Browser.
+
+=================================================================================================
+
+Version Release 1.1.0 (**MAJOR SECURITY UPDATE**)
+
+What's new:-
+
+- Introduced Chakravarthy Protection for enhanced app-level security and policy enforcement.
+- Introduced Always-On Gambling Protection in Mayanta.
+- Improved Mayanta Ad Blocking - Ad Blocking remains optional and user-controlled.
+- Introduced support for blocking additional restricted apps and platforms.
+- Improved Background Monitoring and Recovery Mechanisms.
+- Enhanced Permission and Service Handling.
+- Improved Backend Stability and Reliability.
+- Some Minor Bug Fixes and UX Improvements.
+
+Release: 25-12-2026
+_________________________________________________________________________________________________
+
+Version Release 1.0.0 (**FIRST RELEASE**)
+
+What's new:-
+
+- Initial Release of Granthalay Browser.
+- Introducing Mayanta for web protection and ad blocking.
+- Introducing Drishti browsing tools.
+- Introducing Chakravarthy.
+- Introducing Race of Life.
+
+Release: 17-12-2026
+_________________________________________________________________________________________________
